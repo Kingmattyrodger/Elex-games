@@ -24,13 +24,35 @@ def manifest(name, short, color):
                        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1)
 
 def sw(files, app):
+    # Plain APIs only (works on iPad Safari). Each file is fetched with a version tag in its address so the
+    # browser's HTTP cache can never hand back an old copy. Core files must succeed; pictures are best effort
+    # (and get cached on first use if one is missed).
     return ("const CACHE = '%s-%s';\nconst FILES = %s;\n" % (app, V, json.dumps(files))) + r"""
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(CACHE.split('-')[0] + '-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });
-self.addEventListener('fetch', e => {
+function grab(c, f) {
+  var u = f + (f.indexOf('?') < 0 ? '?' : '&') + 'sw=' + encodeURIComponent(CACHE);
+  return fetch(u).then(function (r) { if (!r.ok) throw new Error('fetch ' + f); return c.put(f, r); });
+}
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    var core = FILES.filter(function (f) { return f.indexOf('img/') !== 0; }), pics = FILES.filter(function (f) { return f.indexOf('img/') === 0; });
+    return Promise.all(core.map(function (f) { return grab(c, f); })).then(function () {
+      return Promise.all(pics.map(function (f) { return grab(c, f).catch(function () {}); }));
+    });
+  }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf(CACHE.split('-')[0] + '-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('message', function (e) { if (e.data === 'skipWaiting') self.skipWaiting(); });
+self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: false }).then(r => r || caches.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  e.respondWith(caches.match(e.request).then(function (r) { return r || caches.match(e.request, { ignoreSearch: true }); }).then(function (r) {
+    if (r) return r;
+    return fetch(e.request).then(function (resp) {
+      if (resp && resp.ok && e.request.url.indexOf('/img/') > 0) { var cp = resp.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, cp); }); }
+      return resp;
+    });
+  }));
 });
 """
 
