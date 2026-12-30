@@ -387,6 +387,47 @@ svg { display: block; }
 .drums .choices, .clouds .choices { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 .drums .choice, .clouds .choice { flex: 1 1 0; max-width: 170px; }
 
+/* ===== Frostcap Isle + Krakatoot (Dec 29) ===== */
+.arena.big .side.foe { width: 48%; right: 1%; bottom: 0; }
+.arena.big .side.foe img { width: 100%; max-height: none; transform: none; }
+.arena.angry .side.foe img { filter: drop-shadow(0 0 10px #ff5a3a) drop-shadow(0 8px 8px #0007); }
+@keyframes angrybob { 50% { transform: translateY(-4px) rotate(-1.5deg); } }
+.arena.grabbed .side.me img { animation: squeeze .5s ease-in-out infinite; }
+@keyframes squeeze { 50% { transform: scale(.9, 1.06); } }
+.bdark .mercy { margin: 0; font-family: var(--reader); font-size: clamp(1rem, 4vw, 1.3rem); color: #fff; max-width: 26em; }
+.grabbox { background: #e7f6ff; border: 3px solid #3f9fd0; border-radius: 18px; padding: 8px; margin-top: 6px; }
+.grabtitle { margin: 0 0 4px; text-align: center; font-family: var(--reader); font-weight: 700; font-size: clamp(1.1rem, 4.5vw, 1.5rem); color: #164a6e; }
+.grabbox .puzzle { background: transparent; box-shadow: none; padding: 4px; }
+.sman { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.sball { display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e4f1fb 60%, #b9d3e8); box-shadow: inset -4px -6px 10px #a9c4dc55, 0 4px 8px #0002; font-family: var(--reader); font-weight: 700; color: var(--paper-ink); }
+.sball.top { width: clamp(96px, 26vw, 130px); height: clamp(96px, 26vw, 130px); margin-bottom: -10px; z-index: 1; font-size: clamp(1.4rem, 5.5vw, 2rem); }
+.sball.bot { width: clamp(130px, 36vw, 176px); height: clamp(130px, 36vw, 176px); font-size: clamp(1.6rem, 6.5vw, 2.4rem); }
+.sball .gap { min-width: 2em; }
+.balls .choices { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.balls .choice { border-radius: 999px; min-width: 110px; background: radial-gradient(circle at 35% 30%, #fff, #eef6fc 70%, #cfe2f0); border-color: #b9d3e8; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.balls .choice .ballic { display: none; }
+.mrow { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 14px); flex-wrap: wrap; font-size: clamp(1.3rem, 5.5vw, 2rem); letter-spacing: 0; }
+.mrow span { display: flex; flex-direction: column; align-items: center; min-width: 3.2em; }
+.mrow i { font-style: normal; font-size: clamp(2.4rem, 10vw, 3.6rem); line-height: 1.1; }
+.mrow i.q { color: #b8860b; }
+.mrow b { font-size: clamp(1.8rem, 7vw, 2.6rem); color: #3f9fd0; }
+.choprow { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; background: linear-gradient(#f4fbff, #dcefff); border: 3px solid #b9d3e8; border-radius: 16px; padding: 10px 6px; max-width: 100%; overflow-x: auto; }
+.chopl { font-family: var(--reader); font-weight: 700; font-size: clamp(1.7rem, 7.2vw, 2.6rem); color: var(--paper-ink); padding: 0 1px; }
+.chopgap { width: clamp(18px, 4.6vw, 26px); height: clamp(48px, 12vw, 62px); border: 0; border-radius: 8px; background: transparent; position: relative; padding: 0; margin: 0 1px; }
+.chopgap::after { content: ""; position: absolute; left: 50%; top: 10%; bottom: 10%; border-left: 3px dashed #9ab8d0; transform: translateX(-50%); }
+.chopgap:hover::after, .chopgap:focus-visible::after { border-left-color: #3f9fd0; }
+.chopgap.no { background: #ffe0e0; } .chopgap.no::after { border-left-color: var(--bad); }
+.chopgap.ok { width: clamp(34px, 9vw, 50px); background: #c8f2d4; transition: width .3s; } .chopgap.ok::after { content: "✂️"; border: 0; top: 50%; transform: translate(-50%, -50%); font-size: 1.3rem; }
+.iceblock { position: relative; width: clamp(110px, 30vw, 150px); margin: 0 auto 6px; }
+.iceblock img { width: 100%; display: block; transition: opacity .4s; }
+.iceblock .icecr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.iceblock .icecr path { opacity: 0; transition: opacity .3s; }
+.iceblock.k1 .c1, .iceblock.k2 .c1, .iceblock.k2 .c2, .iceblock.k3 .c1, .iceblock.k3 .c2, .iceblock.k3 .c3, .iceblock.k4 path { opacity: 1; }
+.iceblock.k1 img, .iceblock.k2 img, .iceblock.k3 img { animation: shake .35s; }
+.iceblock.k4 img { opacity: .4; }
+.glued { display: inline-block; color: #7a4ad0; background: #f0e6ff; border: 2px dashed #a66bff; border-radius: 10px; padding: 0 .15em; margin-left: .05em; transform: rotate(-4deg); }
+.puzzle .bigword .glued + .glued { margin-left: .4em; transform: rotate(3deg); }
+
 </style>
 </head>
 <body>
@@ -394,7 +435,7 @@ svg { display: block; }
 <script type="text/x-game" id="game">
 (function () {
   "use strict";
-  var IMG = {"emberpup": "img/emberpup.webp?v=e5a5b1a3", "flarefox": "img/flarefox.webp?v=0c9b6af7", "blazewolf": "img/blazewolf.webp?v=2e089a3d", "grabbager": "img/grabbager.webp?v=3ea27fa9", "jumble": "img/jumble.webp?v=75c0993f", "j_cheer": "img/j_cheer.webp?v=6f0fc47b", "j_wink": "img/j_wink.webp?v=89d43f50", "j_happy": "img/j_happy.webp?v=b5098b75", "j_grumpy": "img/j_grumpy.webp?v=270365d8", "j_sulk": "img/j_sulk.webp?v=75000be8", "sizzlet": "img/sizzlet.webp?v=ad769c7e", "lavaback": "img/lavaback.webp?v=ccc0b082", "eruptor": "img/eruptor.webp?v=f8d97637", "boat_sail": "img/boat_sail.webp?v=fe57ac16", "boat_anchor": "img/boat_anchor.webp?v=87dd4521", "cabin": "img/cabin.webp?v=16e9c8cf", "grab_sneak": "img/grab_sneak.webp?v=b630e579", "grab_scout": "img/grab_scout.webp?v=b683548d", "ember_bg": "img/ember_bg.webp?v=e628e794", "grab_lurk": "img/grab_lurk.webp?v=434e470e", "grab_caught": "img/grab_caught.webp?v=f36f73a4", "storm_bg": "img/storm_bg.webp?v=ea505439", "bg_jungle": "img/bg_jungle.webp?v=e6d4f3e2", "bg_falls": "img/bg_falls.webp?v=7ef3924b", "bg_rim": "img/bg_rim.webp?v=e4d436d7", "bg_cove": "img/bg_cove.webp?v=0c8cc742", "narwee": "img/narwee.webp?v=c8a7b44c", "glintusk": "img/glintusk.webp?v=5ea57508", "tidelance": "img/tidelance.webp?v=ec619dfd", "narwee_net": "img/narwee_net.webp?v=09727ac4", "bg_tunnel": "img/bg_tunnel.webp?v=f8d340ee", "fish_guppy": "img/fish_guppy.webp?v=e0cba1c3", "fish_snapper": "img/fish_snapper.webp?v=c8da81cb", "fish_puff": "img/fish_puff.webp?v=8c78ecec", "fish_stripey": "img/fish_stripey.webp?v=76d77faa", "fish_minty": "img/fish_minty.webp?v=afc92b88", "fish_golden": "img/fish_golden.webp?v=6fb2ee51", "fw_landing": "img/fw_landing.webp?v=0dceb0fa", "fw_village": "img/fw_village.webp?v=44d6b1be", "fw_glade": "img/fw_glade.webp?v=00bfd20c", "fw_pond": "img/fw_pond.webp?v=45e4e289", "fw_bramble": "img/fw_bramble.webp?v=132e3d3b", "fw_climb": "img/fw_climb.webp?v=5d73a21f", "fw_top": "img/fw_top.webp?v=9d5a0048", "fw_moonpool": "img/fw_moonpool.webp?v=6d4fbf0a", "mossbun": "img/mossbun.webp?v=b8d34bb1", "fernhorn": "img/fernhorn.webp?v=d143c25e", "bloomwing": "img/bloomwing.webp?v=c3b1c055", "nutmeg": "img/nutmeg.webp?v=82aade94", "sporelet": "img/sporelet.webp?v=99236982", "barnaby": "img/barnaby.webp?v=38021770", "barnaby_eng": "img/barnaby_eng.webp?v=0a973e14", "b_surprised": "img/b_surprised.webp?v=3ef14469", "b_run": "img/b_run.webp?v=e22b7b3d", "b_sulk": "img/b_sulk.webp?v=ac9d8fa8", "b_cast": "img/b_cast.webp?v=9702a716", "b_laugh": "img/b_laugh.webp?v=5f0ab369", "finnip": "img/finnip.webp?v=7cf1311c", "chompfin": "img/chompfin.webp?v=1edff271", "megalojaw": "img/megalojaw.webp?v=704424c2", "jellop": "img/jellop.webp?v=c1b1d01a", "turtle": "img/turtle.webp?v=4ddc1813", "rumble": "img/rumble.webp?v=c6d5fde1", "r_beaten": "img/r_beaten.webp?v=64c32ac5", "r_cheer": "img/r_cheer.webp?v=b6e1bd40", "r_wink": "img/r_wink.webp?v=5793afcb", "r_grumpy": "img/r_grumpy.webp?v=73ad67ce", "zappip": "img/zappip.webp?v=577e8b02", "voltwing": "img/voltwing.webp?v=63398dd2", "stormfang": "img/stormfang.webp?v=b5176e63", "ram": "img/ram.webp?v=22bcba3e", "grab_rain": "img/grab_rain.webp?v=36d242c5", "grab_snork": "img/grab_snork.webp?v=aebafd55", "grab_run": "img/grab_run.webp?v=8fcfc10f", "mi_beach": "img/mi_beach.webp?v=1469016a", "mi_workshop": "img/mi_workshop.webp?v=528f3109", "mi_lagoon": "img/mi_lagoon.webp?v=d9854707", "mi_shore": "img/mi_shore.webp?v=1c588a5d", "gr_gate": "img/gr_gate.webp?v=64928263", "gr_garden": "img/gr_garden.webp?v=0ce60ae8", "gr_kelp": "img/gr_kelp.webp?v=12656951", "gr_ship": "img/gr_ship.webp?v=daa19d49", "gr_glow": "img/gr_glow.webp?v=8e7f0e08", "gr_turtle": "img/gr_turtle.webp?v=ceea837b", "gr_trench": "img/gr_trench.webp?v=b6575803", "gr_lair": "img/gr_lair.webp?v=5d2187f3", "tc_echo": "img/tc_echo.webp?v=d50e6120", "tc_bridge": "img/tc_bridge.webp?v=2b0a313e", "tc_peak": "img/tc_peak.webp?v=5bb5ae23", "tc_storm": "img/tc_storm.webp?v=a34cdd2e", "tc_cave": "img/tc_cave.webp?v=8f978b61", "tc_landing": "img/tc_landing.webp?v=20eb67b8", "tc_village": "img/tc_village.webp?v=d4c686a0", "tc_drums": "img/tc_drums.webp?v=4d8f3fbc"};
+  var IMG = {"emberpup": "img/emberpup.webp?v=e5a5b1a3", "flarefox": "img/flarefox.webp?v=0c9b6af7", "blazewolf": "img/blazewolf.webp?v=2e089a3d", "grabbager": "img/grabbager.webp?v=3ea27fa9", "jumble": "img/jumble.webp?v=75c0993f", "j_cheer": "img/j_cheer.webp?v=6f0fc47b", "j_wink": "img/j_wink.webp?v=89d43f50", "j_happy": "img/j_happy.webp?v=b5098b75", "j_grumpy": "img/j_grumpy.webp?v=270365d8", "j_sulk": "img/j_sulk.webp?v=75000be8", "sizzlet": "img/sizzlet.webp?v=ad769c7e", "lavaback": "img/lavaback.webp?v=ccc0b082", "eruptor": "img/eruptor.webp?v=f8d97637", "boat_sail": "img/boat_sail.webp?v=fe57ac16", "boat_anchor": "img/boat_anchor.webp?v=87dd4521", "cabin": "img/cabin.webp?v=16e9c8cf", "grab_sneak": "img/grab_sneak.webp?v=b630e579", "grab_scout": "img/grab_scout.webp?v=b683548d", "ember_bg": "img/ember_bg.webp?v=e628e794", "grab_lurk": "img/grab_lurk.webp?v=434e470e", "grab_caught": "img/grab_caught.webp?v=f36f73a4", "storm_bg": "img/storm_bg.webp?v=ea505439", "bg_jungle": "img/bg_jungle.webp?v=e6d4f3e2", "bg_falls": "img/bg_falls.webp?v=7ef3924b", "bg_rim": "img/bg_rim.webp?v=e4d436d7", "bg_cove": "img/bg_cove.webp?v=0c8cc742", "narwee": "img/narwee.webp?v=c8a7b44c", "glintusk": "img/glintusk.webp?v=5ea57508", "tidelance": "img/tidelance.webp?v=ec619dfd", "narwee_net": "img/narwee_net.webp?v=09727ac4", "bg_tunnel": "img/bg_tunnel.webp?v=f8d340ee", "fish_guppy": "img/fish_guppy.webp?v=e0cba1c3", "fish_snapper": "img/fish_snapper.webp?v=c8da81cb", "fish_puff": "img/fish_puff.webp?v=8c78ecec", "fish_stripey": "img/fish_stripey.webp?v=76d77faa", "fish_minty": "img/fish_minty.webp?v=afc92b88", "fish_golden": "img/fish_golden.webp?v=6fb2ee51", "fw_landing": "img/fw_landing.webp?v=0dceb0fa", "fw_village": "img/fw_village.webp?v=44d6b1be", "fw_glade": "img/fw_glade.webp?v=00bfd20c", "fw_pond": "img/fw_pond.webp?v=45e4e289", "fw_bramble": "img/fw_bramble.webp?v=132e3d3b", "fw_climb": "img/fw_climb.webp?v=5d73a21f", "fw_top": "img/fw_top.webp?v=9d5a0048", "fw_moonpool": "img/fw_moonpool.webp?v=6d4fbf0a", "mossbun": "img/mossbun.webp?v=b8d34bb1", "fernhorn": "img/fernhorn.webp?v=d143c25e", "bloomwing": "img/bloomwing.webp?v=c3b1c055", "nutmeg": "img/nutmeg.webp?v=82aade94", "sporelet": "img/sporelet.webp?v=99236982", "barnaby": "img/barnaby.webp?v=38021770", "barnaby_eng": "img/barnaby_eng.webp?v=0a973e14", "b_surprised": "img/b_surprised.webp?v=3ef14469", "b_run": "img/b_run.webp?v=e22b7b3d", "b_sulk": "img/b_sulk.webp?v=ac9d8fa8", "b_cast": "img/b_cast.webp?v=9702a716", "b_laugh": "img/b_laugh.webp?v=5f0ab369", "finnip": "img/finnip.webp?v=7cf1311c", "chompfin": "img/chompfin.webp?v=1edff271", "megalojaw": "img/megalojaw.webp?v=704424c2", "jellop": "img/jellop.webp?v=c1b1d01a", "turtle": "img/turtle.webp?v=4ddc1813", "rumble": "img/rumble.webp?v=c6d5fde1", "r_beaten": "img/r_beaten.webp?v=64c32ac5", "r_cheer": "img/r_cheer.webp?v=b6e1bd40", "r_wink": "img/r_wink.webp?v=5793afcb", "r_grumpy": "img/r_grumpy.webp?v=73ad67ce", "zappip": "img/zappip.webp?v=577e8b02", "voltwing": "img/voltwing.webp?v=63398dd2", "stormfang": "img/stormfang.webp?v=b5176e63", "ram": "img/ram.webp?v=22bcba3e", "grab_rain": "img/grab_rain.webp?v=36d242c5", "grab_snork": "img/grab_snork.webp?v=aebafd55", "grab_run": "img/grab_run.webp?v=8fcfc10f", "mi_beach": "img/mi_beach.webp?v=1469016a", "mi_workshop": "img/mi_workshop.webp?v=528f3109", "mi_lagoon": "img/mi_lagoon.webp?v=d9854707", "mi_shore": "img/mi_shore.webp?v=1c588a5d", "gr_gate": "img/gr_gate.webp?v=64928263", "gr_garden": "img/gr_garden.webp?v=0ce60ae8", "gr_kelp": "img/gr_kelp.webp?v=12656951", "gr_ship": "img/gr_ship.webp?v=daa19d49", "gr_glow": "img/gr_glow.webp?v=8e7f0e08", "gr_turtle": "img/gr_turtle.webp?v=ceea837b", "gr_trench": "img/gr_trench.webp?v=b6575803", "gr_lair": "img/gr_lair.webp?v=5d2187f3", "tc_echo": "img/tc_echo.webp?v=d50e6120", "tc_bridge": "img/tc_bridge.webp?v=2b0a313e", "tc_peak": "img/tc_peak.webp?v=5bb5ae23", "tc_storm": "img/tc_storm.webp?v=a34cdd2e", "tc_cave": "img/tc_cave.webp?v=8f978b61", "tc_landing": "img/tc_landing.webp?v=20eb67b8", "tc_village": "img/tc_village.webp?v=d4c686a0", "tc_drums": "img/tc_drums.webp?v=4d8f3fbc", "puffles": "img/puffles.webp?v=9abeac5b", "pebblet": "img/pebblet.webp?v=604c1677", "pebblet_ice": "img/pebblet_ice.webp?v=84503337", "craggle": "img/craggle.webp?v=8bdc66bb", "flurrby": "img/flurrby.webp?v=5bed84b5", "grab_sled": "img/grab_sled.webp?v=02c26f03", "grab_snow": "img/grab_snow.webp?v=b94c95cf", "j_w_cheer": "img/j_w_cheer.webp?v=0d5a4726", "j_w_beaten": "img/j_w_beaten.webp?v=989a1de6", "terraquake": "img/terraquake.webp?v=fb610252", "krak_angry": "img/krak_angry.webp?v=7c74b556", "krak_beaten": "img/krak_beaten.webp?v=398b8c02", "krak_happy": "img/krak_happy.webp?v=e73aa970", "krakit": "img/krakit.webp?v=15bab641", "fc_harbor": "img/fc_harbor.webp?v=310da365", "fc_village": "img/fc_village.webp?v=58af4665", "fc_meadow": "img/fc_meadow.webp?v=5b80bc74", "fc_lake": "img/fc_lake.webp?v=723d2e4a", "fc_sled": "img/fc_sled.webp?v=873397ae", "fc_cave": "img/fc_cave.webp?v=92e414ac", "fc_aurora": "img/fc_aurora.webp?v=3991222b", "fc_palace": "img/fc_palace.webp?v=1e2c6634", "ice_wall": "img/ice_wall.webp?v=718d7804", "kraken_deep": "img/kraken_deep.webp?v=d8313f8d"};
   var app = document.getElementById("app");
   var KEY = "scattered-card-book-v1";
 
@@ -626,7 +667,7 @@ svg { display: block; }
   function cardEl(id, shiny) {
     var c = CARDS[id], d = el("button", "tc" + (c.crew ? " crew" : "") + (c.boss ? " boss" : "") + (shiny ? " shiny" : ""));
     d.type = "button";
-    var bg = c.boss ? "radial-gradient(circle at 50% 60%, #f0e0ff, #7a4ad0 80%)" : c.crew ? "radial-gradient(circle at 50% 60%, #f1e4cc, #8a7a5a 80%)" : c.el === "Lava" ? "radial-gradient(circle at 50% 55%, #fff1d6, #ffb070 55%, #e0602a 95%)" : c.el === "Water" ? "radial-gradient(circle at 50% 55%, #effcff, #8fd8f2 55%, #2a78c0 95%)" : c.el === "Plant" ? "radial-gradient(circle at 50% 55%, #f4ffe8, #a8e08a 55%, #3f8a3a 95%)" : c.el === "Friend" ? "radial-gradient(circle at 50% 55%, #fff6e3, #f0c890 60%, #b8763a 95%)" : c.el === "Spark" ? "radial-gradient(circle at 50% 55%, #fffbe0, #ffe36a 55%, #b88a00 95%)" : "radial-gradient(circle at 50% 60%, #ffcf7a, #b8361a 78%)";
+    var bg = c.boss ? "radial-gradient(circle at 50% 60%, #f0e0ff, #7a4ad0 80%)" : c.crew ? "radial-gradient(circle at 50% 60%, #f1e4cc, #8a7a5a 80%)" : c.el === "Lava" ? "radial-gradient(circle at 50% 55%, #fff1d6, #ffb070 55%, #e0602a 95%)" : c.el === "Water" ? "radial-gradient(circle at 50% 55%, #effcff, #8fd8f2 55%, #2a78c0 95%)" : c.el === "Plant" ? "radial-gradient(circle at 50% 55%, #f4ffe8, #a8e08a 55%, #3f8a3a 95%)" : c.el === "Friend" ? "radial-gradient(circle at 50% 55%, #fff6e3, #f0c890 60%, #b8763a 95%)" : c.el === "Spark" ? "radial-gradient(circle at 50% 55%, #fffbe0, #ffe36a 55%, #b88a00 95%)" : c.el === "Rock" ? "radial-gradient(circle at 50% 55%, #f7f2ea, #cdbca4 55%, #7a6650 95%)" : c.el === "Ice" ? "radial-gradient(circle at 50% 55%, #ffffff, #d4f1ff 55%, #3f9fd0 95%)" : "radial-gradient(circle at 50% 60%, #ffcf7a, #b8361a 78%)";
     d.innerHTML = '<div class="top"><span class="nm">' + c.name + '</span><span class="el" style="background:' + EL[c.el] + '">' + c.el + '</span></div>' +
       '<div class="art" style="background:' + bg + '"><img alt="' + c.name + '" src="' + IMG[c.img] + '"></div>' +
       '<div class="stage">' + c.stage + (shiny ? " · Shiny" : "") + '</div><div class="fact">' + c.fact + '</div><span class="num">' + c.num + '</span>' +
@@ -750,6 +791,7 @@ svg { display: block; }
       '<image href="' + (anchored ? IMG.boat_anchor : IMG.boat_sail) + '" x="0" y="0" width="' + BW + '" height="' + BH + '"/>';
     if (!anchored) s += S.sail ? '<image href="' + S.sail + '" x="187.5" y="193.5" width="285" height="285"/>' : '<g transform="translate(187.5,193.5) scale(.475)"><path d="' + SHAPES.sail + '" fill="#fff6e3" stroke="#c9b27a" stroke-width="6"/></g>';
     s += S.flag ? '<image href="' + S.flag + '" x="321.5" y="2.6" width="67" height="67"/>' : '<path d="M326 16 L382 30 L326 44 Z" fill="#ff7a59"/>';
+    if (S.frost && S.frost.breaker) s += bladeArt();
     if (opts.pup) { var m = deckMon(), z = DECKSIZE[m] || [214, 405, 110, 115]; s += '<image href="' + IMG[m] + '" x="' + z[0] + '" y="' + z[1] + '" width="' + z[2] + '" height="' + z[3] + '"/>'; }
     return s;
   }
@@ -775,6 +817,8 @@ svg { display: block; }
     if (sw) { var big = { narwee: 48, glintusk: 64, tidelance: 72 }[sw]; s += '<g class="bob swim" style="animation-delay:-1.2s"><image href="' + IMG[sw] + '" x="' + (34 - big / 2) + '" y="' + (250 - big) + '" width="' + big + '" height="' + big + '" preserveAspectRatio="xMidYMax meet"/></g>'; }
     var sk = opts.pup && lineCard("shark");
     if (sk) { var bg2 = { finnip: 46, chompfin: 62, megalojaw: 72 }[sk]; s += '<g class="bob swim" style="animation-delay:-.4s"><image href="' + IMG[sk] + '" x="' + (364 - bg2 / 2) + '" y="' + (262 - bg2) + '" width="' + bg2 + '" height="' + bg2 + '" preserveAspectRatio="xMidYMax meet"/></g>'; }
+    var kk = opts.pup && lineCard("kraken");
+    if (kk) s += '<g class="bob swim" style="animation-delay:-2s"><image href="' + IMG.krakit + '" x="' + (sk ? 292 : 330) + '" y="198" width="42" height="40"/></g>';
     s += water(opts.dark, 232, 300, .9);
     return s;
   }
@@ -850,6 +894,7 @@ svg { display: block; }
       '<rect data-act="fox" x="284" y="156" width="40" height="56" fill="transparent"/>' +
       (lineCard("water") ? '<rect data-act="swim" x="0" y="180" width="68" height="80" fill="transparent"/>' : '') +
       (lineCard("shark") ? '<rect data-act="shark" x="330" y="190" width="70" height="70" fill="transparent"/>' : '') +
+      (lineCard("kraken") ? '<rect data-act="krakit" x="' + (lineCard("shark") ? 290 : 328) + '" y="194" width="46" height="46" fill="transparent"/>' : '') +
       (S.anchored ? '<rect data-act="fish" x="98" y="176" width="30" height="110" fill="transparent"/>' : '') +
       '</g><g class="fx"></g></svg>';
     app.appendChild(sc);
@@ -866,6 +911,7 @@ svg { display: block; }
       else if (a === "cabin") { tone([500, 400], 0.08); cabin(); }
       else if (a === "swim") { tone([600, 900, 1200], 0.06); var wn = CARDS[lineCard("water")].name; speak(wn + ": " + pick(["Splash! I'll swim right here next to the boat!", "The water is perfect today!", "Race you to the next island!", "Look, I can blow bubbles!"]), "pup"); toast(wn + " is swimming next to the boat!"); }
       else if (a === "fish") { tone([500, 700], 0.06); fishing(); }
+      else if (a === "krakit") { tone([700, 1000, 1300], 0.06); speak("Krakit: " + pick(["Hi hi hi! I'm swimming!", "Ooh! Is that something SHINY down there?", "Krakit is the best helper! Right, Elex?", "Splish! I'm keeping my coin safe!"]), "pup"); toast("Krakit is swimming next to the boat!"); }
       else if (a === "shark") { tone([500, 800, 1100], 0.06); var sn = CARDS[lineCard("shark")].name; speak(sn + ": " + pick(["Chomp chomp! Just kidding!", "I'm the fastest swimmer in the sea!", "Can we go back to the reef soon?"]), "pup"); toast(sn + " is swimming next to the boat!"); }
     });
     var msg = txt("p", "hint", wander || (S.anchored ? "The anchor is down. Tap the fishing rod to go fishing, or raise the anchor to sail." : "Tap the sail to paint it. Tap the cabin to go inside."));
@@ -954,7 +1000,7 @@ svg { display: block; }
     app.appendChild(txt("p", "count", "You have " + have + " of " + total + " cards on this page. More islands, more pages!"));
     var tabs = el("div", "pages");
     PAGES.forEach(function (pg, i) { var b = txt("button", "", pg.name); b.type = "button"; b.setAttribute("aria-pressed", i === pi ? "true" : "false"); b.addEventListener("click", function () { cardBook(i); }); tabs.appendChild(b); });
-    ["Frostcap", "Foggy Hollow"].forEach(function (n) { var b = txt("button", "", "🔒 " + n); b.disabled = true; b.style.opacity = .5; tabs.appendChild(b); });
+    ["Foggy Hollow"].forEach(function (n) { var b = txt("button", "", "🔒 " + n); b.disabled = true; b.style.opacity = .5; tabs.appendChild(b); });
     app.appendChild(tabs);
     var bind = el("div", "binder");
     PAGES[pi].cards.forEach(function (id) {
@@ -1097,7 +1143,7 @@ svg { display: block; }
     function isle(id, x, y, r, col, peak, name, locked) {
       var s = '<g data-isle="' + id + '" class="tap"' + (locked ? ' opacity=".55"' : '') + '><ellipse cx="' + x + '" cy="' + (y + 4) + '" rx="' + (r + 8) + '" ry="' + (r * .6 + 6) + '" fill="#f3e0a8"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r * .6 + '" fill="' + col + '"/>' + (peak || "");
       s += '<text x="' + x + '" y="' + (y + r * .6 + 20) + '" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#fff" stroke="#0f3550" stroke-width="3" paint-order="stroke">' + (locked ? "🔒 " : "") + name + '</text>';
-      if ((id === "ember" && S.emberDone) || (id === "fern" && S.fernDone) || (id === "thunder" && S.thunderDone) || (id === "misty" && S.subDone)) s += '<circle cx="' + (x + r) + '" cy="' + (y - r * .5) + '" r="9" fill="#2fa866" stroke="#fff" stroke-width="2"/><path d="M' + (x + r - 4) + ' ' + (y - r * .5) + ' l3 3 l6 -6" stroke="#fff" stroke-width="2.4" fill="none"/>';
+      if ((id === "ember" && S.emberDone) || (id === "fern" && S.fernDone) || (id === "thunder" && S.thunderDone) || (id === "misty" && S.subDone) || (id === "frost" && S.frostDone)) s += '<circle cx="' + (x + r) + '" cy="' + (y - r * .5) + '" r="9" fill="#2fa866" stroke="#fff" stroke-width="2"/><path d="M' + (x + r - 4) + ' ' + (y - r * .5) + ' l3 3 l6 -6" stroke="#fff" stroke-width="2.4" fill="none"/>';
       return s + '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (r + 14) + '" ry="' + (r * .6 + 22) + '" fill="transparent"/></g>';
     }
     m += '<path d="M64 176 Q120 136 170 176 Q236 214 300 172 Q350 140 330 92 Q300 50 230 60 Q160 60 120 92" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity=".6"/>';
@@ -1105,7 +1151,9 @@ svg { display: block; }
     m += isle("fern", 170, 172, 28, "#3f8a3a", '<circle cx="160" cy="164" r="8" fill="#2f7a2a"/><circle cx="176" cy="160" r="9" fill="#2f7a2a"/>', "Fernwood", !S.emberDone);
     var reefOpen = !!S.subDone;
     m += '<g data-isle="reef" class="tap"' + (reefOpen ? '' : ' opacity=".6"') + '><ellipse cx="236" cy="238" rx="44" ry="12" fill="' + (reefOpen ? '#7fe3ff33' : 'transparent') + '" stroke="#bff4ff" stroke-width="2" stroke-dasharray="4 4"/><text x="236" y="242" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="10" fill="#bff4ff" stroke="#0f3550" stroke-width="2.5" paint-order="stroke">' + (reefOpen ? "🫧 " : "🔒 ") + 'Glimmer Reef</text>' + (S.reefDone ? '<circle cx="282" cy="230" r="8" fill="#2fa866" stroke="#fff" stroke-width="2"/><path d="M278 230 l3 3 l6 -6" stroke="#fff" stroke-width="2.4" fill="none"/>' : '') + '</g>';
-    m += isle("frost", 300, 172, 26, "#e6f6ff", '<path d="M290 172 L300 154 L310 172 Z" fill="#bfe0f0"/>', "Frostcap", true);
+    m += isle("frost", 300, 172, 26, "#e6f6ff", '<path d="M290 172 L300 154 L310 172 Z" fill="#bfe0f0"/>', "Frostcap", !S.thunderDone);
+    if (S.thunderDone && !(S.frost && S.frost.breaker)) m += '<path d="M268 196 q32 -10 64 0" stroke="#e9f8ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9" pointer-events="none"/>';
+    if (S.frost && S.frost.story) m += '<g data-isle="kraken" class="tap"><g transform="translate(352,214)"><circle r="17" fill="#0b3550" opacity=".55"/><path class="spin" d="M0 0 m-13 0 a13 13 0 1 0 26 0 a9 9 0 1 0 -18 0 a5 5 0 1 0 10 0" stroke="#7ff3ff" stroke-width="2.4" fill="none"/></g><text x="352" y="244" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5" fill="#bff4ff" stroke="#0f3550" stroke-width="2.5" paint-order="stroke">🐙 Kraken\'s Deep</text><circle cx="352" cy="220" r="26" fill="transparent"/></g>';
     m += isle("thunder", 334, 92, 26, "#8a8aa0", '<path d="M326 88 L340 78 L332 90 L344 86" stroke="#ffe14d" stroke-width="2.5" fill="none"/>', "Thunder Cliffs", !S.fernDone);
     m += isle("fog", 230, 64, 26, "#4a3a6a", '<ellipse cx="230" cy="60" rx="34" ry="10" fill="#c9bde8" opacity=".6"/>', "Foggy Hollow", true);
     if (S.map) m += '<g class="mistisle">' + isle("misty", 40, 52, 20, "#6aa088", '<path d="M36 50 L40 34 L44 50 Z" fill="#f4f0e0"/><rect x="38" y="30" width="4" height="5" fill="#e5484d"/>', "Misty Isle", false) + '<ellipse cx="40" cy="58" rx="36" ry="9" fill="#eef6f8" opacity=".55" class="mistdrift" pointer-events="none"/></g>';
@@ -1113,17 +1161,17 @@ svg { display: block; }
     m += '<g class="myboat" transform="translate(30,112) scale(.5)"><g transform="translate(0,-34) scale(.13)">' + boatArt({ anchored: false }) + '</g>' + (S.subDone ? '<ellipse cx="46" cy="10" rx="22" ry="16" fill="#bff4ff" opacity=".35" stroke="#fff" stroke-width="1.5"/>' : '') + '</g></svg>';
     var sc = el("div", "scene", m); app.appendChild(sc);
     var msg = txt("p", "hint", S.emberDone ? "Tap an island to sail there!" : "Tap Ember Isle to sail there!"); app.appendChild(msg);
-    var why = { fern: "Fix Ember Isle first! Then you can sail to Fernwood.", reef: S.map ? "Glimmer Reef is deep under the waves. Captain Barnaby on Misty Isle is building something that could get you there!" : "Glimmer Reef is deep under the waves. You'd need a submarine! Maybe Nutmeg knows a secret...", frost: "Frostcap Isle is frozen. You'll need an icebreaker! (Coming later.)", thunder: "Fix Fernwood first! Then you can sail to Thunder Cliffs.", fog: "Foggy Hollow is too foggy. Coming later!", tower: "Jumble's Tower is in the eye of the storm. Jumble and his brothers are waiting there. Find all the cards first!" };
-    var POS = { ember: [64, 168], fern: [170, 172], misty: [40, 52], thunder: [334, 92], reef: [236, 238] };
-    function canGo(id) { return id === "ember" || (id === "fern" && S.emberDone) || (id === "misty" && S.map) || (id === "thunder" && S.fernDone) || (id === "reef" && S.subDone); }
+    var why = { fern: "Fix Ember Isle first! Then you can sail to Fernwood.", reef: S.map ? "Glimmer Reef is deep under the waves. Captain Barnaby on Misty Isle is building something that could get you there!" : "Glimmer Reef is deep under the waves. You'd need a submarine! Maybe Nutmeg knows a secret...", frost: "Fix Thunder Cliffs first! Then you can sail to Frostcap Isle.", thunder: "Fix Fernwood first! Then you can sail to Thunder Cliffs.", fog: "Foggy Hollow is too foggy. Coming later!", tower: "Jumble's Tower is in the eye of the storm. Jumble and his brothers are waiting there. Find all the cards first!" };
+    var POS = { ember: [64, 168], fern: [170, 172], misty: [40, 52], thunder: [334, 92], reef: [236, 238], frost: [300, 172], kraken: [352, 214] };
+    function canGo(id) { return id === "ember" || (id === "fern" && S.emberDone) || (id === "misty" && S.map) || (id === "thunder" && S.fernDone) || (id === "reef" && S.subDone) || (id === "frost" && S.thunderDone) || (id === "kraken" && S.frost && S.frost.story); }
     sc.querySelector("svg").addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("[data-isle]"); if (!t) return;
       var id = t.getAttribute("data-isle");
       if (canGo(id)) {
-        var nm = { ember: "Ember Isle", fern: "Fernwood", misty: "Misty Isle", thunder: "Thunder Cliffs", reef: "Glimmer Reef" }[id];
+        var nm = { ember: "Ember Isle", fern: "Fernwood", misty: "Misty Isle", thunder: "Thunder Cliffs", reef: "Glimmer Reef", frost: "Frostcap Isle", kraken: "Kraken's Deep" }[id];
         S.anchored = false; save(); tone([400, 500, 600], 0.1); speak(id === "reef" ? "Diving to Glimmer Reef!" : "Sailing to " + nm + "!", "narr");
         var b = sc.querySelector(".myboat"), t0 = null, P = POS[id], tx = P[0] - 16, ty = P[1] - 28;
-        function f(ts) { if (t0 == null) t0 = ts; var k = Math.min(1, (ts - t0) / 900); b.setAttribute("transform", "translate(" + (30 + k * (tx - 30)) + "," + (112 + k * (ty - 112)) + ") scale(.5)"); if (k < 1) requestAnimationFrame(f); else if (id === "reef") diveScene(function () { arrive("reef"); }); else arrive(id); }
+        function f(ts) { if (t0 == null) t0 = ts; var k = Math.min(1, (ts - t0) / 900); b.setAttribute("transform", "translate(" + (30 + k * (tx - 30)) + "," + (112 + k * (ty - 112)) + ") scale(.5)"); if (k < 1) requestAnimationFrame(f); else if (id === "reef") diveScene(function () { arrive("reef"); }); else if (id === "frost" && !F().breaker) iceWall(); else if (id === "frost" && !F().arrived) iceBreak(); else arrive(id); }
         requestAnimationFrame(f);
       } else { msg.textContent = why[id]; speak(why[id], "narr"); buzz(); }
     });
@@ -1211,7 +1259,7 @@ svg { display: block; }
   var CUR = "beach", VISIT = {};
   function stationDone(id) { var b = S[isleOf(id)] || {}; return !!(b[id] && b[id].done); }
   function bossOpen() { return stationDone("sign") && stationDone("crates") && stationDone("stones"); }
-  function arrive(isle) { CUR = { fern: "f_landing", misty: "m_beach", reef: "r_gate", thunder: "t_landing" }[isle] || "beach"; VISIT = {}; island(); }
+  function arrive(isle) { CUR = { fern: "f_landing", misty: "m_beach", reef: "r_gate", thunder: "t_landing", frost: "i_harbor", kraken: "k_deep" }[isle] || "beach"; VISIT = {}; island(); }
   function island() { area(CUR); }
   function area(id) {
     if (id === "cove" && !S.coveOpen) id = "jungle";
@@ -1492,7 +1540,7 @@ svg { display: block; }
         b.appendChild(txt("span", "", CARDS[cid].name)); b.style.minWidth = "120px";
         b.addEventListener("click", function () { battle.picked = l; battle(foeId, back); }); row.appendChild(b);
       });
-      ov.appendChild(row); app.appendChild(ov); speak("Who will battle?", "narr"); return;
+      ov.appendChild(row); if (FOES[foeId].tip) ov.appendChild(txt("p", "hint", FOES[foeId].tip)); app.appendChild(ov); speak("Who will battle?", "narr"); return;
     }
     if (battle.picked) { line = battle.picked; battle.picked = null; }
     var F = FAMILY[line], fid = lineCard(line), stage = stageNum(fid), f = FOES[foeId];
@@ -1502,11 +1550,13 @@ svg { display: block; }
     if (S.acc.bandana) { B.stars += 1; perks.push("⭐ Star Bandana"); }
     if (S.bag.hearty) { B.me += 5; S.bag.hearty = false; perks.push("🥕 +5 health"); }
     if (S.bag.cookie) { B.stars += 2; S.bag.cookie = false; perks.push("🍪 +2 stars"); }
+    if (f.mercy) { var tries = Math.min(3, (S.frost && S.frost.kTries) || 0); if (tries) { B.me += 3 * tries; B.foe -= 3 * tries; perks.push("💪 Try-again power"); } }
+    if (f.grab && S.bag.spoon) { B.spoon = true; perks.push("🥄 Sparkle Spoon"); }
     if (perks.length) save();
     B.meMax = B.me; B.foeMax = B.foe;
     for (var i = 0; i < 5; i++) B.hand.push(B.deck.pop());
     screen(); topbar("Battle!", back, "Run away");
-    var arena = el("div", "arena"); arena.style.backgroundImage = "url(" + IMG[AREAS[CUR].img] + ")";
+    var arena = el("div", "arena" + (f.big ? " big" : "")); arena.style.backgroundImage = "url(" + IMG[AREAS[CUR].img] + ")";
     arena.innerHTML = '<div class="bstars"></div>' +
       '<div class="side me"><div class="plate"><div class="prow"><span>' + CARDS[fid].name + '</span><span class="bel" style="background:' + F.col + '">' + F.label + '</span></div><div class="hp hpMe"><i></i></div><div class="prow"><span class="hpMeT"></span><span class="shieldT"></span></div></div><img class="imMe" alt="' + CARDS[fid].name + '" src="' + IMG[CARDS[fid].img] + '"></div>' +
       '<div class="side foe"><div class="plate"><div class="prow"><span>' + f.name + '</span><span class="bel" style="background:' + f.col + '">' + f.label + '</span></div><div class="hp hpFoe"><i></i></div><div class="prow"><span class="hpFoeT"></span></div></div><img class="imFoe" alt="' + f.name + '" src="' + IMG[f.img] + '"></div>';
@@ -1562,7 +1612,7 @@ svg { display: block; }
           var dmg = (ok ? m.hi : m.lo) + (stage - 1) + B.boost, note = ""; B.boost = 0;
           if ((BEATS[F.el] || []).indexOf(f.el) >= 0) { dmg += 2; note = " Super effective!"; }
           else if ((BEATS[f.el] || []).indexOf(F.el) >= 0) { dmg = Math.max(1, dmg - 1); note = " Not very effective..."; }
-          B.foe -= dmg;
+          B.foe -= dmg; if (f.enrage && B.foe > 0 && B.foe <= B.foeMax / 2) B.angry = true;
           anim(".imMe", "lunge-r"); setTimeout(function () { anim(".imFoe", "bhit"); floatAt("foe", "-" + dmg, ok ? "#ffd23a" : "#fff"); tone([200, 140], .08); }, 220);
           say((ok ? "Perfect! " : "It still hits! ") + m.name + " does " + dmg + "." + note);
         } else if (m.act === "shield") { B.shield = ok ? 99 : 2; say(ok ? m.name + " will block the whole next hit!" : m.name + " is up. It blocks 2. The right spelling was " + ans + "."); }
@@ -1579,15 +1629,50 @@ svg { display: block; }
     }
     function foeTurn() {
       if (B.over) return;
-      var mv = pick(f.moves), dmg = mv[1];
+      B.ft = (B.ft || 0) + 1;
+      if (f.grab && B.ft % f.grab === 0) return grabTurn();
+      var mv = pick(f.moves), dmg = mv[1], pre = "";
+      if (f.enrage && B.angry && dmg) { dmg += 1; if (!B.angrySaid) { B.angrySaid = true; pre = f.name + " is ANGRY now! His attacks are stronger. "; arena.classList.add("angry"); } }
+      if (B.spoon && dmg >= 5) {
+        B.spoon = false; S.bag.spoon = false; save(); tone([1400, 1800, 2200], 0.06);
+        say(pre + f.name + " gets ready for " + mv[0] + "... but you toss the Sparkle Spoon! Ooh, shiny! He catches it and forgets to attack!");
+        B.busy = false; return paint();
+      }
       if (!mv[1]) { say(f.name + " uses " + mv[0] + "... " + (mv[2] || "and yawns. Nothing happens!")); B.busy = false; return paint(); }
       var stole = false; if (mv[0] === "Sneaky Swipe" && B.stars > 0) { B.stars--; stole = true; }
       var blocked = Math.min(dmg, B.shield); B.shield = B.shield >= 99 ? 0 : Math.max(0, B.shield - dmg); dmg -= blocked;
       anim(".imFoe", "lunge-l"); setTimeout(function () { anim(".imMe", "bhit"); floatAt("me", dmg ? "-" + dmg : "Blocked!", dmg ? "#ff8a6a" : "#9fd6ff"); }, 220);
       B.me -= dmg;
-      say(f.name + " uses " + mv[0] + (dmg ? " for " + dmg + "!" : ". Blocked!") + (stole ? " It steals a star!" : ""));
+      say(pre + f.name + " uses " + mv[0] + (dmg ? " for " + dmg + "!" : ". Blocked!") + (stole ? " It steals a star!" : ""));
       B.busy = false; paint();
       if (B.me <= 0) setTimeout(lose, 900);
+    }
+    // the boss grabs: make a compound word to wiggle free (first try counts)
+    function grabTurn() {
+      var w = pick(CW), mon = CARDS[fid].name;
+      anim(".imFoe", "lunge-l"); setTimeout(function () { anim(".imMe", "bhit"); }, 220); tone([150, 110], 0.15);
+      arena.classList.add("grabbed"); paint();
+      say(f.name + "'s tentacle grabs " + mon + "! Make a real word to wiggle free!"); speak(f.name + " grabs " + mon + "! Make a real word to wiggle free!", "narr");
+      chal.innerHTML = ""; var gb = el("div", "grabbox"); chal.appendChild(gb);
+      gb.appendChild(txt("p", "grabtitle", "🐙 Wiggle free! " + w[2] + " + ? = one real word"));
+      choicePuzzle(gb, { pic: w[1], big: w[2] + '<span class="gap">?</span>', prompt: "Which word goes with " + w[2] + "?", say: w[2] + ", plus what?", who: "narr", choices: shuffle([w[3]].concat(cwBad(w[2], 2, [w[3]]))), ans: w[3], small: true, wait: 1000, autoSay: false,
+        rightMsg: w[2] + " + " + w[3] + " = " + w[0] + "!", rightSay: w[0] + "!",
+        onRight: function (bx) { var g = bx.querySelector(".gap"); if (g) { g.textContent = w[3]; g.classList.add("fill"); } },
+        wrongMsg: function (c) { return "\"" + w[2] + c + "\" isn't a real word. The tentacle squeezes! Try again."; } }, function (miss) {
+          arena.classList.remove("grabbed"); chal.innerHTML = "";
+          if (!miss) {
+            if (B.stars < 5) B.stars++; B.foe -= 3; anim(".imFoe", "bhit"); floatAt("foe", "-3", "#ffd23a"); tone([880, 1320], .08);
+            if (f.enrage && B.foe > 0 && B.foe <= B.foeMax / 2) B.angry = true;
+            say("You wiggled free! " + w[0] + " is a real word. The tentacle lets go, and " + f.name + " takes 3!");
+          } else {
+            var dmg = 4, blocked = Math.min(dmg, B.shield); B.shield = B.shield >= 99 ? 0 : Math.max(0, B.shield - dmg); dmg -= blocked; B.me -= dmg;
+            floatAt("me", dmg ? "-" + dmg : "Blocked!", dmg ? "#ff8a6a" : "#9fd6ff");
+            say(dmg ? "Squeeeeze! The tentacle squeezed for " + dmg + ". Then " + mon + " wiggled free. (" + w[2] + " + " + w[3] + " = " + w[0] + ")" : "Your shield blocked the squeeze! " + mon + " wiggles free.");
+          }
+          B.busy = false; paint();
+          if (B.foe <= 0) return setTimeout(win, 900);
+          if (B.me <= 0) setTimeout(lose, 900);
+        });
     }
     function win() {
       B.over = true; paint(); chal.innerHTML = "";
@@ -1622,7 +1707,8 @@ svg { display: block; }
     }
     function lose() {
       B.over = true; paint();
-      var d = el("div", "bdark", '<h3>Summon your courage to try again?</h3>');
+      if (f.mercy) { S.frost = S.frost || {}; S.frost.kTries = (S.frost.kTries || 0) + 1; save(); }
+      var d = el("div", "bdark", '<h3>Summon your courage to try again?</h3>' + (f.mercy ? '<p class="mercy">Your Elamon will be a little stronger, and ' + f.name + ' is getting tired!</p>' : ''));
       var r = el("div", "row");
       r.appendChild(btn("Yes!", "", function () { battle.picked = line; battle(foeId, back); }));
       r.appendChild(btn("No", "quiet", function () { area(CUR); }));
@@ -2436,6 +2522,7 @@ svg { display: block; }
     { id: "hearty", cat: "Snacks", ic: "🥕", name: "Hearty Carrot", cost: 10, txt: "Your Elamon starts the next battle with +5 health.", one: true },
     { id: "cookie", cat: "Snacks", ic: "🍪", name: "Star Cookie", cost: 15, txt: "Start the next battle with 2 stars.", one: true },
     { id: "sunblossom", cat: "Snacks", ic: "🌼", name: "Sunblossom", cost: 60, txt: "A magic flower. Fernhorn would LOVE it...", need: function () { return S.cards.fernhorn && !S.cards.bloomwing; } },
+    { id: "spoon", cat: "For Krakatoot", ic: "🥄", name: "Sparkle Spoon", cost: 20, txt: "Krakatoot LOVES shiny spoons. In his battle, toss it to stop one big attack!", one: true, need: function () { return S.frost && S.frost.story && !S.frost.kbeat; } },
     { id: "luckycard", cat: "Move cards", ic: "🍀", name: "Lucky Star card", cost: 25, txt: "Adds one more Lucky Star to Emberpup's battle deck (up to 3).", max: 3 },
     { id: "scarf", cat: "Accessories", ic: "🧣", name: "Leaf Scarf", cost: 40, txt: "Always on: +3 health in every battle.", keep: true },
     { id: "bandana", cat: "Accessories", ic: "⭐", name: "Star Bandana", cost: 45, txt: "Always on: start every battle with 1 star.", keep: true },
@@ -2443,6 +2530,7 @@ svg { display: block; }
     { id: "secretmap", cat: "Treasure", ic: "🗺️", name: "Secret Map", cost: 200, txt: "Nutmeg found it in an old acorn crate. It shows an island hidden in the mist...", need: function () { return !S.map; } }
   ];
   function shop() {
+    if (S.frost && S.frost.wall && !S.frost.story) return nutmegKraken(shop);
     screen(); topbar("Nutmeg's Shop", island, "Village");
     S.acc = S.acc || {}; S.bag = S.bag || {};
     var head = el("div", "shophead"), im = el("img", "bob"); im.src = IMG.nutmeg; im.alt = "Nutmeg the squirrel"; head.appendChild(im);
@@ -2482,7 +2570,7 @@ svg { display: block; }
   function fernHint(id) {
     var dark = {
       f_landing: fernBossOpen() ? (S.fernDone ? "Fernwood is fixed! Visit Nutmeg's shop in the village." : "Jumble is waiting at the top of the Great Tree!") : "Fix the mixed-up sentences! Tap the numbers. You can fish off the dock, too.",
-      f_village: S.fernDone ? "Nutmeg's shop is open! Tap the stall." : "The village mail is all mixed up. And the shop is closed...",
+      f_village: S.fernDone ? (S.frost && S.frost.wall && !S.frost.story ? "Nutmeg is waving at you! Tap her shop. She knows a secret about the ice wall!" : "Nutmeg's shop is open! Tap the stall.") : "The village mail is all mixed up. And the shop is closed...",
       f_glade: "Hop across the word mushrooms. Something is moving in the glowing hollow...",
       f_pond: stationDone("f_bun") ? "The old frog on the log knows big words. Tap the frog!" : "Something is peeking out of the reeds... Tap the frog for a word game.",
       f_bramble: S.fern.tree ? "The new tree bends over the brambles. On to the Great Tree!" : "Thorny brambles block the way. That giant acorn looks thirsty...",
@@ -2603,7 +2691,7 @@ svg { display: block; }
   // =====================================================================
   // ===== NEW (Dec 2026): Sporelet, Misty Isle, Glimmer Reef, Thunder Cliffs
   // =====================================================================
-  function isNewIsle(id) { return /^(m|r|t)_/.test(id); }
+  function isNewIsle(id) { return /^(m|r|t|i|k)_/.test(id); }
 
   // ---------- new cards ----------
   Object.assign(CARDS, {
@@ -2882,6 +2970,12 @@ svg { display: block; }
       setTimeout(function () { area(CUR); }, 2200);
       return true;
     }
+    if (hid === "h_iswatch" && !F().aurora) {
+      F().aurora = true; save(); tone([500, 800, 1200, 1600], 0.08);
+      say("Look! Behind the old watchtower there's a secret path... and the sky up there glows green and purple! Aurora Ridge!");
+      setTimeout(function () { area(CUR); }, 2400);
+      return true;
+    }
     return false;
   }
   var HINTS = [
@@ -2897,6 +2991,7 @@ svg { display: block; }
   function barnabyTalk() {
     var m = M();
     if (!m.met) return barnabyIntro();
+    if (m.built && S.frost && S.frost.story && !S.frost.kbeat && !S.frost.barn) { S.frost.barn = true; S.bag = S.bag || {}; S.bag.hearty = true; save(); tada(); return bigOverlay("Captain Barnaby", "barnaby", "\"Krakatoot? Arr, I know him! He took my best spoon once. Here, take this Hearty Carrot for your Elamon. And when he grabs you, don't rush. Think about the words!\" (You got a free Hearty Carrot!)", "Thanks, Captain!"); }
     if (m.built) return bigOverlay("Captain Barnaby", "barnaby", pick(["\"Ahoy, Card Keeper! How's my submarine running?\"", "\"The reef is waiting! Watch out for that Bumble.\"", "\"Back in my day, I sailed with a narwhal named Gus!\""]), "Bye!");
     if (m.beaten) return buildSub();
     if (m.stolen) return bigOverlay("Captain Barnaby", "barnaby", "\"Bumble ran off with my engine! He went toward the Lighthouse Shore. Hurry, Card Keeper!\"", "I'll get it back!");
@@ -3195,6 +3290,7 @@ svg { display: block; }
 
   // draw extra things on the new areas
   function xDraw(id) {
+    if (/^(i|k)_/.test(id)) return frostDraw(id);
     var s = "", m = M();
     if (id === "m_beach") s += mist(m.met ? .25 : .6);
     if (id === "m_lagoon") s += mist(m.met ? .2 : .5);
@@ -3230,6 +3326,7 @@ svg { display: block; }
   }
   function fishSpot(x, y) { return '<g data-act="fish" class="tap"><circle cx="' + x + '" cy="' + y + '" r="9" fill="#164a6e" stroke="#fff" stroke-width="2"/><text x="' + x + '" y="' + (y + 3.5) + '" text-anchor="middle" font-size="10">🎣</text><circle cx="' + x + '" cy="' + y + '" r="15" fill="transparent"/></g>'; }
   function xHint(id, dark, swimmer) {
+    if (/^(i|k)_/.test(id)) return frostHint(id);
     var m = M();
     var H = {
       m_beach: !m.met ? "A spooky, misty beach... The old lighthouse has a light on. Someone lives there!" : allParts() && !m.stolen ? "You have every part! Hurry to Captain Barnaby at the lighthouse." : m.built ? "Your submarine is ready! Dive to Glimmer Reef from the sea map." : "Look for blueprint pieces with your magnifying glass.",
@@ -3256,6 +3353,7 @@ svg { display: block; }
     return H[id];
   }
   function xButtons(id, dark) {
+    if (/^(i|k)_/.test(id)) return frostButtons(id);
     var m = M(), b = [];
     if (id === "m_workshop") b.push(["🦭", "Captain Barnaby", "barnaby"]);
     if (id === "m_workshop" && m.met) b.push(["📋", "Parts list", "parts"]);
@@ -3268,9 +3366,10 @@ svg { display: block; }
     return b;
   }
   function xAct(a, id, say) {
+    if (/^(i|k)_/.test(id) && frostAct(a, id, say)) return true;
     if (a === "barnaby") { tone([300, 400], 0.08); barnabyTalk(); return true; }
     if (a === "parts") { var ov = overlay(); ov.box.appendChild(txt("h2", "", "Submarine Parts")); partsList(ov.box); var r = el("div", "row"); r.appendChild(btn("Close", "", function () { ov.close(); })); ov.box.appendChild(r); return true; }
-    if (a === "fish") { tone([500, 700], 0.06); fishing(island, id === "t_landing" ? "dig" : null); return true; }
+    if (a === "fish") { tone([500, 700], 0.06); fishing(island, id === "t_landing" ? "dig" : id === "i_lake" ? "cw" : null); return true; }
     if (a === "wreck") { var m = M(); if (!m.met) { say("The top of an old mast sticks out of the water."); return true; } if (m.dome) { say("The old Bubbly Betty rests at the bottom of the lagoon."); return true; } var res = domeDive(); if (res) { say(res.msg); buzz(); } return true; }
     if (a === "finnipnet") { tone([700, 900], 0.06); reefFinnip(); return true; }
     if (a === "shelly") { tone([300, 200], 0.08); wordMatch("shelly"); return true; }
@@ -3611,12 +3710,523 @@ svg { display: block; }
     });
   }
 
+  // =====================================================================
+  // ===== NEW (Dec 29, 2026): the icebreaker quest (Krakatoot) and Frostcap Isle
+  // =====================================================================
+  function F() { return S.frost = S.frost || {}; }
+  var FROST_FIVE = ["i_sign", "i_snowman", "i_math", "i_sled", "i_cave"];
+
+  // ---------- new cards ----------
+  Object.assign(EL, { Rock: "#8a7560", Ice: "#3f9fd0" });
+  Object.assign(CARDS, {
+    pebblet: { name: "Pebblet", el: "Rock", stage: "Stage 1 · Old Friend", img: "pebblet", num: "024", fact: "Pebblet remembers Elex from his very first adventure!", how: "Free the friend frozen in the Ice Cave" },
+    craggle: { name: "Craggle", el: "Rock", stage: "Stage 2", img: "craggle", num: "025", fact: "The cracks in its stones glow orange when it gets excited.", how: "Pebblet evolves when Frostcap is fixed" },
+    terraquake: { name: "Terraquake", el: "Rock", stage: "Stage 3", img: "terraquake", num: "026", fact: "A tiny mountain grows on its back. Little birds like to nest there.", how: "A secret under the northern lights..." },
+    flurrby: { name: "Flurrby", el: "Ice", stage: "Wild Elamon", img: "flurrby", num: "027", fact: "It rolls down hills on purpose so it gets bigger and fluffier.", how: "Calm the wild snowball in Snowman Meadow" },
+    krakit: { name: "Krakit", el: "Water", stage: "Baby Kraken", img: "krakit", num: "028", fact: "It wears a bottle cap hat and never lets go of its lucky gold coin.", how: "Krakatoot's baby joins you after the big battle" },
+    puffles: { name: "Auntie Puffles", el: "Friend", stage: "Cocoa maker", img: "puffles", num: "F05", fact: "Her cocoa has exactly seven marshmallows. Always seven.", crew: true, how: "Win Auntie Puffles' Word Match in Snowglobe Village" },
+    krakatoot: { name: "Krakatoot", el: "Friend", stage: "Gentle sea giant", img: "krak_happy", num: "F06", fact: "He has 300 shiny spoons, and he knows the name of every one.", crew: true, how: "Calm Krakatoot in Kraken's Deep" },
+    sledgrab: { name: "Sled Grabbager", el: "Crew", stage: "Jumble's crew", img: "grab_sled", num: "C06", fact: "He can't steer. He just yells WHEEE and hopes for the best.", crew: true, how: "Catch the Grabbager on Sled Hill" },
+    snowgrab: { name: "Snowsuit Grabbager", el: "Crew", stage: "Jumble's crew", img: "grab_snow", num: "C07", fact: "His snowsuit is so puffy he can't put his arms down.", crew: true, how: "Spot the Grabbager hiding in Snowglobe Village" },
+    wjumble: { name: "Winter Jumble", el: "Trickster", stage: "The Trickster", img: "j_w_cheer", num: "J04", fact: "He wears earmuffs so he can't hear you fixing his words.", boss: true, how: "Beat Jumble in his Ice Palace" }
+  });
+  PAGES.push({ id: "frost", name: "Frostcap Isle", cards: ["pebblet", "craggle", "terraquake", "flurrby", "krakit", "puffles", "krakatoot", "sledgrab", "snowgrab", "wjumble"] });
+  LINES_OWNED.rock = ["terraquake", "craggle", "pebblet"]; LINES_OWNED.ice = ["flurrby"]; LINES_OWNED.kraken = ["krakit"];
+  SWIMMERS.push("kraken");
+  Object.assign(DECKSIZE, { pebblet: [220, 425, 104, 100], craggle: [210, 398, 112, 127], terraquake: [200, 388, 124, 137], flurrby: [218, 425, 104, 100] });
+
+  // ---------- battle families, moves, foes ----------
+  Object.assign(MOVES, {
+    pebtoss: { name: "Pebble Toss", kind: "atk", fx: "Hit for 2. Perfect: 4!", lo: 2, hi: 4 },
+    boulder: { name: "Boulder Bash", kind: "atk", fx: "Hit for 2. Perfect: 5!", lo: 2, hi: 5 },
+    stonewall: { name: "Stone Wall", kind: "sup", fx: "Block 2. Perfect: block it all!", act: "shield" },
+    grit: { name: "Get Gritty", kind: "sup", fx: "Next attack +1. Perfect: +4!", act: "boost" },
+    mossnap: { name: "Mossy Nap", kind: "heal", fx: "Heal 2. Perfect: heal 5!", lo: 2, hi: 5 },
+    landslide: { name: "Landslide", kind: "special", fx: "Hit for 5. Perfect: 9!", lo: 5, hi: 9 },
+    snowpuff: { name: "Snow Puff", kind: "atk", fx: "Hit for 2. Perfect: 4!", lo: 2, hi: 4 },
+    frostbonk: { name: "Frosty Bonk", kind: "atk", fx: "Hit for 2. Perfect: 5!", lo: 2, hi: 5 },
+    fluffshield: { name: "Fluff Shield", kind: "sup", fx: "Block 2. Perfect: block it all!", act: "shield" },
+    chillout: { name: "Chill Out", kind: "sup", fx: "Next attack +1. Perfect: +4!", act: "boost" },
+    cocoasip: { name: "Cocoa Sip", kind: "heal", fx: "Heal 2. Perfect: heal 5!", lo: 2, hi: 5 },
+    blizzard: { name: "Blizzard Burst", kind: "special", fx: "Hit for 5. Perfect: 9!", lo: 5, hi: 9 },
+    inksplat: { name: "Ink Splat", kind: "atk", fx: "Hit for 2. Perfect: 4!", lo: 2, hi: 4 },
+    tickle: { name: "Tentacle Tickle", kind: "atk", fx: "Hit for 2. Perfect: 5!", lo: 2, hi: 5 },
+    bcshield: { name: "Bottle Cap Shield", kind: "sup", fx: "Block 2. Perfect: block it all!", act: "shield" },
+    shinyhunt: { name: "Shiny Hunt", kind: "sup", fx: "Next attack +1. Perfect: +4!", act: "boost" },
+    seasnack: { name: "Seaweed Snack", kind: "heal", fx: "Heal 2. Perfect: heal 5!", lo: 2, hi: 5 },
+    tornado: { name: "Treasure Tornado", kind: "special", fx: "Hit for 5. Perfect: 9!", lo: 5, hi: 9 }
+  });
+  Object.assign(FAMILY, {
+    rock: { el: "rock", label: "Rock", col: "#8a7560", special: "landslide", deck: function () { return ["pebtoss", "pebtoss", "pebtoss", "boulder", "stonewall", "stonewall", "grit", "grit", "mossnap", "mossnap"]; } },
+    ice: { el: "ice", label: "Ice", col: "#3f9fd0", special: "blizzard", deck: function () { return ["snowpuff", "snowpuff", "snowpuff", "frostbonk", "fluffshield", "fluffshield", "chillout", "chillout", "cocoasip", "cocoasip"]; } },
+    kraken: { el: "water", label: "Water", col: "#2a8ad0", special: "tornado", deck: function () { return ["inksplat", "inksplat", "inksplat", "tickle", "bcshield", "bcshield", "shinyhunt", "shinyhunt", "seasnack", "seasnack"]; } }
+  });
+  BEATS.fire.push("ice"); BEATS.rock.push("ice"); BEATS.ice = ["plant"];
+  function crewCatchWin(k) {
+    return function (box, say, back) {
+      var f = FOES[k]; addShells(10);
+      say("Eek! You caught the " + f.name + "! He drops 10 seashells."); speak("You caught the " + f.name + "! 10 seashells!", "narr");
+      var r3 = el("div", "row"); r3.appendChild(btn("Keep exploring", "", function () { if (!S.cards[f.card]) giveCards([{ id: f.card, shiny: false }], back); else back(); })); box.appendChild(r3);
+    };
+  }
+  Object.assign(FOES, {
+    flurrby: { name: "Wild Flurrby", img: "flurrby", el: "ice", label: "Ice", col: "#3f9fd0", hp: 18, peek: true, ic: "❄️", friend: "flurrby", snack: "☕ Give a sip of cocoa", moves: [["Snow Puff", 3], ["Frosty Bonk", 4], ["Roly-Poly", 0, "it rolls away... and rolls right back! Nothing happens."]] },
+    sledgrab: { name: "Sled Grabbager", img: "grab_sled", el: "crew", label: "Crew", col: "#6b5640", hp: 16, peek: true, crew: true, ic: "🛷", card: "sledgrab", moves: [["Sled Slam", 3], ["Sneaky Swipe", 2], ["Wipeout", 0, "he crashes into a snowbank! Nothing happens."]] },
+    // the boss: big, grabs every 3rd turn (make a compound word to wiggle free), stronger when angry,
+    // and a little easier after each loss (see battle()). Tuned with a simulation: Flarefox and no
+    // upgrades wins about 4 in 10; with Nutmeg's gear about 9 in 10; Spark or Plant about 3 in 4.
+    krakatoot: { name: "Krakatoot", img: "krak_angry", el: "water", label: "Water", col: "#2a6aa0", hp: 50, big: true, grab: 3, enrage: true, mercy: true, ic: "🐙",
+      tip: "Nutmeg's tip: Spark and Plant Elamons are extra strong against sea monsters!",
+      moves: [["Tentacle Slap", 4], ["Ink Squirt", 5], ["Whirlpool Spin", 6], ["Ooh, Shiny!", 0, "he stops to stare at a shiny coin. Ooooh! Nothing happens."]] }
+  });
+  FOES.sledgrab.onWin = crewCatchWin("sledgrab");
+  FOES.krakatoot.onWin = function (box, say, back, q) { krakWin(box, say, back, q); };
+
+  // ---------- compound words ----------
+  // [word, picture, first half, second half]
+  var CW = [
+    ["snowman", "⛄", "snow", "man"], ["snowflake", "❄️", "snow", "flake"], ["snowball", "⚪", "snow", "ball"], ["sunflower", "🌻", "sun", "flower"], ["rainbow", "🌈", "rain", "bow"],
+    ["cupcake", "🧁", "cup", "cake"], ["football", "🏈", "foot", "ball"], ["popcorn", "🍿", "pop", "corn"], ["butterfly", "🦋", "butter", "fly"], ["ladybug", "🐞", "lady", "bug"],
+    ["toothbrush", "🪥", "tooth", "brush"], ["raincoat", "🧥", "rain", "coat"], ["sailboat", "⛵", "sail", "boat"], ["mailbox", "📫", "mail", "box"], ["pancake", "🥞", "pan", "cake"],
+    ["cowboy", "🤠", "cow", "boy"], ["jellyfish", "🪼", "jelly", "fish"], ["seashell", "🐚", "sea", "shell"], ["snowboard", "🏂", "snow", "board"], ["sunglasses", "🕶️", "sun", "glasses"],
+    ["backpack", "🎒", "back", "pack"], ["goldfish", "🐠", "gold", "fish"], ["bathtub", "🛁", "bath", "tub"], ["airplane", "✈️", "air", "plane"], ["hotdog", "🌭", "hot", "dog"],
+    ["teapot", "🫖", "tea", "pot"], ["watermelon", "🍉", "water", "melon"], ["sunset", "🌅", "sun", "set"], ["bedroom", "🛏️", "bed", "room"], ["doorbell", "🔔", "door", "bell"],
+    ["starfish", "⭐", "star", "fish"], ["pinecone", "🌲", "pine", "cone"], ["skateboard", "🛹", "skate", "board"]
+  ];
+  window.__CW = CW;
+  var CW_PIC = CW.filter(function (w) { return ["snowball", "starfish", "pinecone"].indexOf(w[0]) < 0; });
+  // real words a "wrong" choice must never make
+  var KNOWN = CW.map(function (w) { return w[0]; }).concat(("snowfall snowstorm snowdrift snowplow snowshoe snowcone snowbank sunshine sunlight sunrise sunburn sunfish sunbeam sunroom sunbath sunhat " +
+    "raindrop rainfall rainstorm raincloud cupboard footprint footstep footstool footman backyard backbone backboard backroom backset seaweed seahorse seaside seafood seaman seabed seabird seaboard " +
+    "starlight starman starboard goldfinch goldmine hotcake hotbed hotpot hotshot hotel hothouse popcorn popgun mailman mailbag mailboat cowgirl cowbell cowhand cowman bathrobe bathroom airport airline airbag airman airboat airbed " +
+    "doghouse dogfish dogsled teacup teaspoon teabag teaset waterfall watermelon waterbed waterman bedtime bedbug bedpan bedset doorway doormat doorknob doorman pineapple buttercup butterball jellybean jellyroll " +
+    "sailfish boathouse fishbowl catfish toothpaste toothpick handbag basketball baseball eyeball meatball moonlight flashlight lighthouse fireman firefly fireplace mushroom playroom upset inset sandbox toolbox lunchbox " +
+    "shellfish swordfish panfish pancakes ladyfish skatepark manhole snowmen sunset airball popfly hotbox seabed sunbed").split(" "));
+  function isCW(w) { return KNOWN.indexOf(w) >= 0; }
+  var CW_SECONDS = [], CW_FIRSTS = [];
+  CW.forEach(function (w) { if (CW_SECONDS.indexOf(w[3]) < 0) CW_SECONDS.push(w[3]); if (CW_FIRSTS.indexOf(w[2]) < 0) CW_FIRSTS.push(w[2]); });
+  function cwBad(first, n, not) { return shuffle(CW_SECONDS.filter(function (c) { return (!not || not.indexOf(c) < 0) && !isCW(first + c); })).slice(0, n); }
+  function cwBadFirst(second, n, not) { return shuffle(CW_FIRSTS.filter(function (c) { return (!not || not.indexOf(c) < 0) && !isCW(c + second); })).slice(0, n); }
+  function cwPick(pool, n) {
+    var recent = S.recentCW || [], out = shuffle(pool.filter(function (w) { return recent.indexOf(w[0]) < 0; }));
+    if (out.length < n) out = out.concat(shuffle(pool.filter(function (w) { return out.indexOf(w) < 0; })));
+    out = out.slice(0, n); S.recentCW = recent.concat(out.map(function (w) { return w[0]; })).slice(-18); save(); return out;
+  }
+  // picture math: [first, pic, second, pic, word, pic]
+  var CW_MATH = [["sun", "☀️", "flower", "🌸", "sunflower", "🌻"], ["rain", "🌧️", "bow", "🎀", "rainbow", "🌈"], ["cup", "🥤", "cake", "🎂", "cupcake", "🧁"], ["foot", "🦶", "ball", "⚽", "football", "🏈"],
+    ["snow", "❄️", "man", "👨", "snowman", "⛄"], ["pan", "🍳", "cake", "🎂", "pancake", "🥞"], ["tooth", "🦷", "brush", "🖌️", "toothbrush", "🪥"], ["rain", "🌧️", "coat", "🧥", "raincoat", "🧥"],
+    ["mail", "✉️", "box", "📦", "mailbox", "📫"], ["cow", "🐄", "boy", "👦", "cowboy", "🤠"], ["sea", "🌊", "shell", "🐚", "seashell", "🐚"], ["sun", "☀️", "glasses", "👓", "sunglasses", "🕶️"],
+    ["gold", "🥇", "fish", "🐟", "goldfish", "🐠"], ["hot", "🔥", "dog", "🐶", "hotdog", "🌭"], ["tea", "🍵", "pot", "🍲", "teapot", "🫖"], ["star", "⭐", "fish", "🐟", "starfish", "⭐"],
+    ["butter", "🧈", "fly", "🪰", "butterfly", "🦋"], ["water", "💧", "melon", "🍈", "watermelon", "🍉"], ["door", "🚪", "bell", "🔔", "doorbell", "🔔"], ["sail", "⛵", "boat", "🚤", "sailboat", "⛵"], ["air", "💨", "plane", "✈️", "airplane", "✈️"]];
+  // words with only one place to split (no "seas + hell" or "sung + lasses")
+  var CW_CHOP = CW_PIC.filter(function (w) { return ["seashell", "sunglasses"].indexOf(w[0]) < 0; });
+  var WINTER_VOCAB = [
+    ["blizzard", "a big snowstorm with lots of wind"], ["frosty", "very cold and covered in ice"], ["shiver", "shake because you are cold"], ["cozy", "warm and comfy"],
+    ["slippery", "so smooth you might slide and fall"], ["icicle", "a pointy stick of ice that hangs down"], ["mitten", "a warm glove with one spot for all your fingers"], ["hibernate", "sleep all winter long"],
+    ["frozen", "turned hard and icy"], ["sled", "a ride that slides down snowy hills"], ["melt", "turn from ice into water"], ["snowflake", "one tiny piece of falling snow"],
+    ["chilly", "a little bit cold"], ["igloo", "a house made of snow blocks"], ["cocoa", "a warm chocolate drink"], ["avalanche", "a huge pile of snow sliding down a mountain"]
+  ];
+  VOCAB_CLASH.push(["frosty", "frozen"], ["frosty", "chilly"], ["shiver", "chilly"], ["blizzard", "snowflake"], ["melt", "frozen"], ["icicle", "frozen"], ["cozy", "cocoa"], ["avalanche", "blizzard"], ["sled", "slippery"]);
+  WM_HOSTS.puffles = { title: "Auntie Puffles' Word Match", list: function () { return WINTER_VOCAB; }, intro: "Auntie Puffles stirs her cocoa: \"Oh, dearie! Jumble chopped up my winter words and now nothing makes sense. Put each meaning next to its word, then tap Check.\"", say: "Oh, dearie! Jumble chopped up my winter words and now nothing makes sense. Put each meaning next to its word, then tap Check.", end: "Auntie Puffles says: \"Wonderful! That deserves a cup of cocoa. With seven marshmallows!\"", back: "i_village", backLabel: "Back to the village", key: "vocabFrost", card: "puffles" };
+  FISH_MODES.cw = {
+    target: function () { var f0 = pick(["snow", "sun", "rain", "jelly", "gold", "back", "cup", "foot", "hot", "sea", "star", "mail", "pan", "tea", "door"]); return { first: f0, word: f0, pic: "🧩" }; },
+    small: function () { return "Catch a fish that finishes"; },
+    big: function (t) { return t.first + " ___"; },
+    say: function (t) { return "Catch a fish that finishes " + t.first + ". " + t.first + ", plus what, makes one big word?"; },
+    pickMsg: function (t) { return "Tap a fish whose word goes after " + t.first + " to make one big real word."; },
+    words: function (t) {
+      var good = shuffle(CW.filter(function (w) { return w[2] === t.first; }).map(function (w) { return w[3]; })).slice(0, 1 + (Math.random() < .4 ? 1 : 0));
+      var bad = cwBad(t.first, 4 - good.length, good);
+      return shuffle(good.map(function (w) { return [w, true]; }).concat(bad.map(function (w) { return [w, false]; })));
+    },
+    wrong: function (t, w) { return "\"" + t.first + w + "\" isn't a real word. The fish swims away."; },
+    right: function (t, w) { return t.first + " + " + w + " = " + t.first + w + "!"; }
+  };
+
+  // ---------- the icebreaker: ice wall, Nutmeg's story, Kraken's Deep ----------
+  // the ice-cutting blade, drawn on the front of the boat (boat units: 705 x 748)
+  function bladeArt() {
+    return '<g class="blade"><defs><linearGradient id="bladeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f7"/><stop offset=".5" stop-color="#9fb1bf"/><stop offset="1" stop-color="#5d6f7d"/></linearGradient></defs>' +
+      '<path d="M540 526 L704 596 L552 672 Q532 600 540 526 Z" fill="url(#bladeG)" stroke="#3d4a55" stroke-width="7" stroke-linejoin="round"/>' +
+      '<path d="M558 552 L676 598" stroke="#fff" stroke-width="7" opacity=".7" stroke-linecap="round"/>' +
+      '<circle cx="560" cy="576" r="7" fill="#c9a24a" stroke="#6e4c18" stroke-width="3"/><circle cx="562" cy="632" r="7" fill="#c9a24a" stroke="#6e4c18" stroke-width="3"/><circle cx="606" cy="602" r="6" fill="#c9a24a" stroke="#6e4c18" stroke-width="3"/>' +
+      '<circle cx="584" cy="646" r="5" fill="#d8d0b8" stroke="#8a7e60" stroke-width="2"/><circle cx="598" cy="652" r="4" fill="#d8d0b8" stroke="#8a7e60" stroke-width="2"/></g>';
+  }
+  function iceWall() {
+    var fr = F(); fr.wall = true; save();
+    screen(); topbar("The Ice Wall", seaMap, "Map");
+    var sc = el("div", "scene", '<svg viewBox="0 0 400 225" role="img" aria-label="A giant wall of ice blocks the way to Frostcap Isle"><image href="' + IMG.ice_wall + '" x="0" y="0" width="400" height="225" preserveAspectRatio="xMidYMid slice"/>' +
+      '<g transform="translate(30,128) scale(.12)"><g class="bob">' + boatArt({ anchored: false, pup: true }) + '</g></g><rect x="0" y="206" width="400" height="20" fill="#0d3d5e" opacity=".35"/></svg>');
+    app.appendChild(sc);
+    var t = fr.kbeat ? "" : fr.story ? "The ice is still too thick! Win the ice-cutting blade from Krakatoot in Kraken's Deep. It's on your sea map!" : "Brrr! A giant wall of ice! The ice is too thick. Your boat can't get through! Who knows lots of secrets? Maybe Nutmeg in Fernwood can help.";
+    app.appendChild(storyBox(t, "narr")); speak(t, "narr"); tone([300, 240, 200], 0.15);
+    var r = el("div", "big-buttons");
+    if (!fr.story) r.appendChild(bigBtn("🐿️", "Sail to Nutmeg in Fernwood", function () { CUR = "f_village"; VISIT = {}; island(); }));
+    else r.appendChild(bigBtn("🌀", "Sail to Kraken's Deep", function () { arrive("kraken"); }));
+    r.appendChild(bigBtn("🗺️", "Back to the sea map", seaMap));
+    app.appendChild(r);
+  }
+  function bigBtn(ic, label, fn) { var b = el("button", "bigb", '<span class="ic">' + ic + '</span>'); b.type = "button"; b.appendChild(txt("span", "", label)); b.addEventListener("click", function () { tone([600], 0.05); fn(); }); return b; }
+  function pagesTalk(title, pages, done) {
+    var i = 0, ov = overlay(); ov.box.classList.add("wide");
+    function page() {
+      ov.box.innerHTML = ""; ov.box.appendChild(txt("h2", "", typeof title === "function" ? title(i) : title));
+      var h = el("div"); ov.box.appendChild(h); charSay(h, pages[i][0], pages[i][1], pages[i][2], pages[i][3] || "narr");
+      var r = el("div", "row");
+      r.appendChild(btn(i < pages.length - 1 ? "Next" : (pages[i][4] || "OK!"), "", function () { i++; if (i < pages.length) return page(); ov.close(); if (done) done(); }));
+      ov.box.appendChild(r);
+    }
+    page();
+  }
+  function nutmegKraken(after) {
+    pagesTalk("Nutmeg knows a secret", [
+      ["nutmeg", "Nutmeg", "A wall of ice in front of Frostcap? Oh my acorns! Only one thing can cut through ice that thick: an ice-cutting blade."],
+      ["nutmeg", "Nutmeg", "Long ago, a big ship had one. But it sank in a giant whirlpool called Kraken's Deep. That's where Krakatoot lives!"],
+      ["nutmeg", "Nutmeg", "Krakatoot is a deep-sea monster with eight long tentacles. He LOVES shiny metal. Spoons, coins, keys... he grabs anything that shines!"],
+      ["nutmeg", "Nutmeg", "Take this Shiny Lure. Toss it in the whirlpool and he'll come up. But get ready, he's BIG! Scarves, bandanas and snacks from my shop make your Elamon stronger."],
+      ["nutmeg", "Nutmeg", "One more secret: Spark and Plant Elamons are extra strong against sea monsters. And when he grabs you, think hard about the words!", "narr", "Thanks, Nutmeg!"]
+    ], function () {
+      var fr = F(); fr.story = true; fr.lure = true; save(); tada();
+      bigOverlay("You got the Shiny Lure!", null, "✨🎣 Kraken's Deep is on your sea map now. Nutmeg also has a new Sparkle Spoon in her shop...", "OK!", after);
+    });
+  }
+  function krakIntro() {
+    pagesTalk("Krakatoot!", [
+      ["krak_angry", "Krakatoot", "WHO is splashing in MY whirlpool? Ooooh... a shiny lure! MINE! And everything shiny on your boat is MINE too!", "rumble"],
+      ["krak_angry", "Krakatoot", "You want my ice blade? HA! You'll have to beat me first. I have EIGHT tentacles, little Card Keeper!", "rumble", "⚔️ Battle!"]
+    ], function () {
+      if (!F().krakRules) {
+        F().krakRules = true; save();
+        bigOverlay("Boss battle!", "krak_angry", "Krakatoot is a BOSS. Every third turn his tentacle grabs your Elamon. Make a real word to wiggle free! If he wins, you get stronger for the next try.", "I'm ready!", function () { battle("krakatoot", function () { area("k_deep"); }); });
+      } else battle("krakatoot", function () { area("k_deep"); });
+    });
+  }
+  function krakWin(box, say, back, q) {
+    var fr = F(); q(".imFoe").src = IMG.krak_beaten; fr.kbeat = true; fr.kTries = 0; addShells(40); save();
+    say("Krakatoot's tentacles are tied in a big knot! He's dizzy... and he looks sad. +40 seashells!"); speak("Krakatoot's tentacles are tied in a big knot! He looks dizzy, and a little sad.", "narr");
+    var r = el("div", "row"); r.appendChild(btn("🐙 Talk to Krakatoot", "", krakFriend)); box.appendChild(r);
+  }
+  function krakFriend() {
+    pagesTalk(function (i) { return i < 3 ? "Krakatoot" : "Who's that?"; }, [
+      ["krak_beaten", "Krakatoot", "Ow... my tentacles are all knotted up. Sniff. I'm sorry I was grumpy, little Card Keeper.", "rumble"],
+      ["krak_beaten", "Krakatoot", "Nobody ever visits me. Sailors see me and sail away! I just like shiny things. They keep me company down in the deep.", "rumble"],
+      ["krak_happy", "Krakatoot", "You were brave AND kind. Will you be my friend? Here, this old blade is for you. It can cut through ice!", "rumble"],
+      ["krakit", "Krakit", "Hi hi HI! I'm Krakit, Krakatoot's baby! Can I come on your boat? I'm SUPER good at finding shiny things!", "pup", "Yes! Come aboard!"]
+    ], function () { giveCards([{ id: "krakatoot", shiny: false }, { id: "krakit", shiny: false }], krakWeld); });
+  }
+  function boatPic(label) { return '<svg viewBox="0 0 400 260" role="img" aria-label="' + label + '"><g transform="translate(70,6) scale(.34)">' + boatArt({ anchored: false, pup: true }) + '</g></svg>'; }
+  function krakWeld() {
+    var w = lineCard("lava"), fr = F(); fr.breaker = true; save();
+    var ov = overlay(); ov.box.appendChild(txt("h2", "", "Your boat is an ICEBREAKER!"));
+    var sv = el("div", "subpic"); sv.innerHTML = boatPic("Elex's boat with a shiny ice-cutting blade on the front"); ov.box.appendChild(sv);
+    var t = (w ? CARDS[w].name + " heats up the old bolts and welds the ice-cutting blade onto the front of your boat. Sizzle! " : "Krakatoot uses his strong tentacles to bolt the ice-cutting blade onto the front of your boat. Clank! ") + "Now you can break through the ice to Frostcap Isle!";
+    ov.box.appendChild(txt("p", "", t)); speak(t, "narr"); tada();
+    var r = el("div", "row");
+    r.appendChild(btn("🧊 Break through the ice!", "", function () { ov.close(); iceBreak(); }));
+    r.appendChild(btn("Maybe later", "quiet", function () { ov.close(); area("k_deep"); }));
+    ov.box.appendChild(r);
+  }
+  function iceBreak() {
+    screen(); topbar("Full speed ahead!", seaMap, "Map");
+    var cracks = '<g class="icecracks" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"><path d="M200 150 L180 120 L190 95 L172 70"/><path d="M200 150 L226 124 L218 98 L240 76"/><path d="M200 150 L150 140 L120 150 L90 132"/><path d="M200 150 L252 144 L286 154 L320 136"/><path d="M200 150 L198 110"/></g>';
+    var sc = el("div", "scene", '<svg viewBox="0 0 400 225" role="img" aria-label="The icebreaker smashes through the ice wall"><image class="wallimg" href="' + IMG.ice_wall + '" x="0" y="0" width="400" height="225" preserveAspectRatio="xMidYMid slice"/>' + cracks +
+      '<rect class="iceflash" width="400" height="225" fill="#fff" opacity="0"/><g class="breakboat" transform="translate(20,128) scale(.12)"><g class="bob">' + boatArt({ anchored: false, pup: true }) + '</g></g></svg>');
+    app.appendChild(sc);
+    var t = "Full speed ahead! The icebreaker races toward the ice wall...";
+    var sb = storyBox(t, "narr"); app.appendChild(sb); speak(t, "narr");
+    var svg = sc.querySelector("svg"), b = svg.querySelector(".breakboat"), t0 = null;
+    function f(ts) {
+      if (!svg.isConnected) return; if (t0 == null) t0 = ts; var k = Math.min(1, (ts - t0) / 2200);
+      b.setAttribute("transform", "translate(" + (20 + k * 120) + "," + (128 - k * 22) + ") scale(" + (.12 - k * .03) + ")");
+      if (k < 1) requestAnimationFrame(f); else smash();
+    }
+    requestAnimationFrame(f);
+    function smash() {
+      tone([140, 100, 70], 0.18); svg.querySelector(".icecracks").setAttribute("opacity", "1");
+      setTimeout(function () {
+        if (!svg.isConnected) return; tone([1800, 900, 300], 0.06);
+        var fl = svg.querySelector(".iceflash"); fl.style.transition = "opacity .25s"; fl.setAttribute("opacity", ".9");
+        setTimeout(function () { fl.style.transition = "opacity 1.2s"; fl.setAttribute("opacity", "0"); svg.querySelector(".icecracks").setAttribute("opacity", "0"); svg.querySelector(".wallimg").setAttribute("href", IMG.fc_harbor); b.setAttribute("transform", "translate(110,104) scale(.1)"); }, 260);
+        var t2 = "CRUNCH! CRACK! KA-SMASH! The icebreaker smashes right through the ice! Welcome to Frostcap Isle!";
+        sb.querySelector("p").textContent = t2; speak(t2, "narr"); F().arrived = true; save();
+        var r = el("div", "row"); r.appendChild(btn("Arrive!", "glow", function () { arrive("frost"); })); app.appendChild(r);
+      }, 700);
+    }
+  }
+
+  // ---------- areas ----------
+  Object.assign(AREAS, {
+    k_deep: { name: "Kraken's Deep", img: "kraken_deep", h: 225, mon: [-60, 0, 1], nav: [], search: [],
+      hidden: [{ id: "h_kbell", x: 300, y: 182, r: 12 }, { id: "h_kkey", x: 150, y: 190, r: 10 }, { id: "h_kcomp", x: 318, y: 154, r: 10 }, { id: "h_kship", x: 138, y: 76, r: 14 }, { id: "h_kship2", x: 290, y: 72, r: 14 }] },
+    i_harbor: { name: "Frozen Harbor", img: "fc_harbor", h: 225, mon: [198, 110, 26],
+      nav: [{ to: "i_village", label: "Snowglobe Village ➜", x: 330, y: 84 }],
+      search: [{ id: "ih_ice", x: 40, y: 132, r: 12 }, { id: "ih_rope", x: 186, y: 147, r: 10 }],
+      hidden: [{ id: "h_ihlamp", x: 252, y: 104, r: 9 }, { id: "h_ihcrate", x: 234, y: 116, r: 10 }, { id: "h_ihberg", x: 350, y: 162, r: 14 }, { id: "h_ihtown", x: 236, y: 60, r: 12 }] },
+    i_village: { name: "Snowglobe Village", img: "fc_village", h: 225, mon: [150, 168, 26],
+      nav: [{ to: "i_harbor", label: "⬅ Frozen Harbor", x: 56, y: 212 }, { to: "i_meadow", label: "Snowman Meadow ➜", x: 340, y: 212 }, { to: "i_lake", label: "Frozen Lake ⬆", x: 196, y: 126 }],
+      search: [{ id: "iv_fire", x: 200, y: 160, r: 12 }, { id: "iv_barrel", x: 128, y: 176, r: 10 }],
+      hidden: [{ id: "h_ivtower", x: 80, y: 42, r: 10 }, { id: "h_ivchim", x: 35, y: 68, r: 8 }, { id: "h_ivsign", x: 56, y: 170, r: 10 }, { id: "h_ivbench", x: 240, y: 176, r: 10 }] },
+    i_meadow: { name: "Snowman Meadow", img: "fc_meadow", h: 225, mon: [96, 166, 28],
+      nav: [{ to: "i_village", label: "⬅ Snowglobe Village", x: 62, y: 212 }, { to: "i_sled", label: "Sled Hill ➜", x: 346, y: 212 }],
+      search: [{ id: "im_ball", x: 52, y: 162, r: 12 }, { id: "im_ball2", x: 352, y: 190, r: 10 }],
+      hidden: [{ id: "h_imtower", x: 117, y: 55, r: 10 }, { id: "h_imbench", x: 322, y: 124, r: 10 }, { id: "h_imsign", x: 297, y: 106, r: 8 }, { id: "h_imsled", x: 258, y: 183, r: 9 }],
+      battle: { foe: "flurrby", x: 278, y: 146, label: "Rolling snowball" } },
+    i_lake: { name: "Frozen Lake", img: "fc_lake", h: 225, mon: [170, 150, 26],
+      nav: [{ to: "i_village", label: "⬅ Snowglobe Village", x: 62, y: 212 }],
+      search: [{ id: "il_reeds", x: 40, y: 136, r: 12 }, { id: "il_reeds2", x: 382, y: 136, r: 10 }],
+      hidden: [{ id: "h_ildock", x: 255, y: 112, r: 10 }, { id: "h_iltower", x: 117, y: 55, r: 10 }, { id: "h_illamp", x: 320, y: 176, r: 8 }, { id: "h_ilrock", x: 362, y: 132, r: 10 }] },
+    i_sled: { name: "Sled Hill", img: "fc_sled", h: 225, mon: [214, 176, 28],
+      nav: [{ to: "i_meadow", label: "⬅ Snowman Meadow", x: 60, y: 212 }, { to: "i_cave", label: "Ice Cave ➜", x: 346, y: 212 }, { to: "i_palace", label: "Ice Palace ⬆", x: 252, y: 112 },
+        { to: "i_aurora", label: "✨ Aurora Ridge", x: 126, y: 74, need: function () { return !!F().aurora; } }],
+      search: [{ id: "is_hay", x: 82, y: 190, r: 12 }, { id: "is_hay2", x: 360, y: 190, r: 12 }],
+      hidden: [{ id: "h_iswatch", x: 126, y: 40, r: 12 }, { id: "h_issled", x: 58, y: 45, r: 10 }, { id: "h_isrock", x: 186, y: 140, r: 10 }, { id: "h_istree", x: 350, y: 90, r: 12 }],
+      battle: { foe: "sledgrab", x: 300, y: 162, label: "Swishing sled" } },
+    i_cave: { name: "Ice Cave", img: "fc_cave", h: 225, mon: [246, 172, 26],
+      nav: [{ to: "i_sled", label: "⬅ Sled Hill", x: 60, y: 212 }],
+      search: [{ id: "ic_pool", x: 300, y: 195, r: 12 }, { id: "ic_snow", x: 60, y: 192, r: 12 }],
+      hidden: [{ id: "h_iccrys", x: 40, y: 165, r: 12 }, { id: "h_icicle", x: 310, y: 60, r: 12 }, { id: "h_icstal", x: 330, y: 128, r: 10 }, { id: "h_icpool", x: 232, y: 160, r: 10 }] },
+    i_aurora: { name: "Aurora Ridge", img: "fc_aurora", h: 225, mon: [196, 176, 28], lock: function () { return F().aurora ? null : "Deep snow. Hmm..."; },
+      nav: [{ to: "i_sled", label: "⬅ Sled Hill", x: 60, y: 212 }],
+      search: [{ id: "ia_snow", x: 90, y: 190, r: 12 }],
+      hidden: [{ id: "h_iamoon", x: 241, y: 34, r: 8 }, { id: "h_ialamp", x: 162, y: 50, r: 8 }, { id: "h_iarock", x: 360, y: 192, r: 12 }] },
+    i_palace: { name: "Jumble's Ice Palace", img: "fc_palace", h: 225, mon: [100, 186, 26],
+      nav: [{ to: "i_sled", label: "⬅ Sled Hill", x: 60, y: 212 }],
+      search: [{ id: "ip_snow", x: 330, y: 196, r: 12 }],
+      hidden: [{ id: "h_ipbridge", x: 305, y: 186, r: 10 }, { id: "h_ipbench", x: 356, y: 188, r: 8 }, { id: "h_iparch", x: 254, y: 160, r: 10 }, { id: "h_ipsign", x: 118, y: 182, r: 8 }] }
+  });
+  STATIONS.push(
+    { id: "i_sign", isle: "frost", name: "Snowdrift Sign", area: "i_harbor", x: 297, y: 128, ic: "🪧", play: frostSign },
+    { id: "i_snowman", isle: "frost", name: "Build-a-Snowman", area: "i_meadow", x: 172, y: 186, ic: "⛄", play: frostSnowman },
+    { id: "i_math", isle: "frost", name: "Picture Math", area: "i_lake", x: 100, y: 172, ic: "➕", play: frostMath },
+    { id: "i_sled", isle: "frost", name: "Sled Chop", area: "i_sled", x: 150, y: 150, ic: "🛷", play: frostSled },
+    { id: "i_cave", isle: "frost", name: "Frozen Friend", area: "i_cave", x: 132, y: 168, ic: "🧊", play: frostCave },
+    { id: "i_boss", isle: "frost", name: "Mix-Up Showdown", area: "i_palace", x: 200, y: 178, ic: "🎩", play: frostBoss, lock: function () { return !stationsDone(FROST_FIVE); }, lockMsg: "Jumble's door is frozen shut. Fix the other five spots on Frostcap first!" }
+  );
+  function frostDraw(id) {
+    var s = "", fr = F();
+    if (id === "k_deep") {
+      s += '<g transform="translate(4,120) scale(.13)"><g class="bob">' + boatArt({ anchored: true, pup: true }) + '</g></g>';
+      if (!fr.kbeat) s += '<g data-act="lure" class="tap"><circle cx="210" cy="158" r="22" fill="#7ff3ff" opacity=".22" class="glow"/><circle cx="210" cy="158" r="30" fill="transparent"/></g>';
+      else s += '<g data-act="krak" class="tap"><image class="bob" href="' + IMG.krak_happy + '" x="166" y="66" width="86" height="106"/><rect x="166" y="66" width="86" height="106" fill="transparent"/></g>';
+    }
+    if (id === "i_harbor") s += '<g transform="translate(112,98) scale(.1)"><g class="bob">' + boatArt({ anchored: true }) + '</g></g>';
+    if (id === "i_village") {
+      s += '<g data-act="puffles" class="tap"><image href="' + IMG.puffles + '" x="238" y="104" width="26" height="44"/><circle cx="262" cy="106" r="7" fill="#fff" stroke="#b8763a" stroke-width="1.4"/><text x="262" y="109.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9" fill="#6b4020">?</text><rect x="232" y="100" width="38" height="52" fill="transparent"/></g>';
+      if (!S.cards.snowgrab) s += '<g data-act="snowgrab" class="tap"><image class="bob" href="' + IMG.grab_snow + '" x="300" y="138" width="20" height="22"/><rect x="294" y="134" width="32" height="30" fill="transparent"/></g>';
+    }
+    if (id === "i_meadow" && stationDone("i_snowman")) s += '<g class="snowhead"><circle cx="205" cy="109" r="15" fill="#fbfdff" stroke="#c9d6e3" stroke-width="1.2"/><circle cx="200" cy="106" r="1.8" fill="#222"/><circle cx="210" cy="106" r="1.8" fill="#222"/><path d="M205 110 l12 3 l-12 2 z" fill="#f08a24"/><path d="M199 115 q6 4 12 0" stroke="#222" stroke-width="1.2" fill="none"/><path d="M193 96 l3 -14 h18 l3 14 z" fill="#9a6a3a" stroke="#5e3a1f" stroke-width="1.2"/><rect x="192" y="94" width="26" height="4" rx="1" fill="#7a7a80"/></g>';
+    if (id === "i_lake") s += fishSpot(246, 182);
+    if (id === "i_cave" && !S.cards.pebblet) s += '<g data-act="pebice" class="tap"><image class="shiver" href="' + IMG.pebblet + '" x="118" y="98" width="34" height="36" opacity=".8"/><ellipse cx="135" cy="116" rx="22" ry="24" fill="#bfeaff" opacity=".35"/><rect x="108" y="90" width="54" height="56" fill="transparent"/></g>';
+    if (id === "i_palace" && !stationDone("i_boss")) s += '<image href="' + IMG.j_w_cheer + '" x="178" y="84" width="40" height="46" opacity="' + (stationsDone(FROST_FIVE) ? 1 : .75) + '"/>';
+    if (id === "i_aurora") s += '<g data-act="lights" class="tap"><circle cx="290" cy="60" r="26" fill="#9fffc8" opacity=".15" class="glow"/><rect x="250" y="20" width="90" height="80" fill="transparent"/></g>';
+    return s;
+  }
+  function frostHint(id) {
+    var fr = F();
+    return {
+      k_deep: fr.kbeat ? "Krakatoot waves all eight tentacles at you. He's your friend now! Look for shiny treasure with your magnifying glass." : "The whirlpool swirls with shiny treasure... Toss the Shiny Lure to call Krakatoot!",
+      i_harbor: stationDone("i_sign") ? "Follow the path up to Snowglobe Village!" : "Brrr! Snow covered half of every word on the sign. Tap 1 to fix it!",
+      i_village: "Auntie Puffles makes cocoa and loves winter words. Tap her!" + (S.cards.snowgrab ? "" : " Is something orange hiding by the cabins?"),
+      i_meadow: stationDone("i_snowman") ? "What a great snowman! Something fluffy is rolling around the snowballs..." : "The snowman has no head! Stack the word snowballs to finish him.",
+      i_lake: "A frozen lake! Try Picture Math, or go ice fishing at the hole.",
+      i_sled: fr.aurora ? "Whee! The secret path to Aurora Ridge is up by the watchtower." : "Whee! Chop the long words on the sled track. Hmm, that old watchtower looks interesting...",
+      i_cave: S.cards.pebblet ? "The Ice Cave sparkles. Pebblet is free!" : "Someone is frozen inside the giant ice block! Tap them!",
+      i_aurora: S.cards.terraquake ? "The northern lights dance across the sky for Terraquake." : S.cards.craggle ? "The northern lights! Craggle's crystals are glowing. Tap the lights!" : "The northern lights shimmer. Come back after you beat Jumble!",
+      i_palace: stationDone("i_boss") ? "The Ice Palace is quiet. Jumble slid away to his tower!" : stationsDone(FROST_FIVE) ? "Jumble is here! Tap 6 when you're ready." : "Jumble is waiting in his Ice Palace. Fix the other five spots first!"
+    }[id];
+  }
+  function frostButtons(id) {
+    var b = [], fr = F();
+    if (id === "k_deep") b.push(fr.kbeat ? ["🐙", "Say hi to Krakatoot", "krak"] : ["✨", "Toss the Shiny Lure", "lure"]);
+    if (id === "i_village") b.push(["🐧", "Auntie Puffles' Word Match", "puffles"]);
+    if (id === "i_lake") b.push(["🎣", "Ice fishing", "fish"]);
+    if (id === "i_aurora") b.push(["✨", "Northern Lights", "lights"]);
+    return b;
+  }
+  function frostAct(a, id, say) {
+    if (a === "lure") { tone([900, 1200, 600], 0.08); krakIntro(); return true; }
+    if (a === "krak") { tone([200, 300], 0.1); say("Krakatoot: \"" + pick(["Ahoy, little friend! Look, I found another spoon!", "Is Krakit being good on your boat?", "Come back soon! I'm saving the shiniest coins for you!", "Did you know I can juggle eight things at once?"]) + "\"", "rumble"); return true; }
+    if (a === "puffles") { tone([300, 200], 0.08); wordMatch("puffles"); return true; }
+    if (a === "snowgrab") { tone([900, 600, 1200], 0.08); say("A Grabbager in a puffy snowsuit! He's so puffy he can't run. \"Oof!\" He drops his card!"); addShells(5); setTimeout(function () { giveCards([{ id: "snowgrab", shiny: false }], island); }, 600); return true; }
+    if (a === "pebice") { tone([700, 900], 0.06); frostCave(); return true; }
+    if (a === "lights") { auroraLights(say); return true; }
+    return false;
+  }
+
+  // ---------- Frostcap stations ----------
+  function frostSign() {
+    var words = cwPick(CW_PIC, 5);
+    roundsScreen("Snowdrift Sign", words.length, function (head) {
+      var t = "Brrr! Jumble's snow covered half of every word on the sign. Look at the picture. Which little word is hiding under the snow?";
+      head.appendChild(storyBox(t, "narr")); speak(t, "narr");
+    }, function (k, areaEl, done) {
+      var w = words[k], hideFirst = k >= 3, part = hideFirst ? w[2] : w[3];
+      var big = hideFirst ? '<span class="gap">❄❄</span>' + w[3] : w[2] + '<span class="gap">❄❄</span>';
+      var bad = hideFirst ? cwBadFirst(w[3], 2, [w[2]]) : cwBad(w[2], 2, [w[3]]);
+      choicePuzzle(areaEl, { pic: w[1], big: big, prompt: "Which word is hiding under the snow?", say: w[0], choices: shuffle([part].concat(bad)), ans: part,
+        rightMsg: (hideFirst ? part + " + " + w[3] : w[2] + " + " + part) + " = " + w[0] + "!", rightSay: w[0] + "!",
+        onRight: function (box) { var g = box.querySelector(".gap"); if (g) { g.textContent = part; g.classList.add("fill"); } },
+        wrongMsg: function (c) { return "\"" + (hideFirst ? c + w[3] : w[2] + c) + "\" isn't a real word. Look at the picture: " + w[0] + "!"; } }, done);
+    }, function (miss) { finishStation("i_sign", miss, null, 15, island); });
+  }
+  function frostSnowman() {
+    var words = cwPick(CW_PIC, 4);
+    roundsScreen("Build-a-Snowman", words.length, function (head) {
+      var t = "Let's build a snowman! Each snowball has half a word. Pick the top snowball that makes ONE real word with the bottom one.";
+      head.appendChild(storyBox(t, "narr")); speak(t, "narr");
+    }, function (k, areaEl, done) {
+      var w = words[k];
+      choicePuzzle(areaEl, { big: '<div class="sman"><div class="sball top"><span class="gap">?</span></div><div class="sball bot">' + w[2] + '</div></div>', prompt: "Which snowball goes on top of " + w[2] + "?", say: w[2] + ", plus what?", who: "narr",
+        choices: shuffle([w[3]].concat(cwBad(w[2], 2, [w[3]]))), ans: w[3], small: true, cls: "balls",
+        label: function (c) { return '<span class="ballic"></span><span>' + c + '</span>'; },
+        rightMsg: w[2] + " + " + w[3] + " = " + w[0] + "! " + w[1], rightSay: w[0] + "!",
+        onRight: function (box) { var g = box.querySelector(".gap"); if (g) { g.textContent = w[3]; g.classList.add("fill"); } tone([600, 800], 0.05); },
+        wrongMsg: function (c) { return "\"" + w[2] + c + "\"? That's not a real word. Try another snowball!"; } }, done);
+    }, function (miss) {
+      finishStation("i_snowman", miss, null, 15, function () { bigOverlay("The snowman is finished!", null, "⛄ You stacked every word! Look, the snowman got his head, a bucket hat and a carrot nose!", "Let's see!", function () { area("i_meadow"); }); });
+    });
+  }
+  function frostMath() {
+    var list = shuffle(CW_MATH).slice(0, 5);
+    roundsScreen("Picture Math", list.length, function (head) {
+      var t = "Picture Math! Add the two little words together. Which big word do they make?";
+      head.appendChild(storyBox(t, "narr")); speak(t, "narr");
+    }, function (k, areaEl, done) {
+      var m = list[k], same = CW.filter(function (w) { return w[0] !== m[4] && (w[2] === m[0] || w[3] === m[2]); }).map(function (w) { return w[0]; });
+      var others = shuffle(same).slice(0, 2); while (others.length < 2) { var x = pick(CW)[0]; if (x !== m[4] && others.indexOf(x) < 0) others.push(x); }
+      choicePuzzle(areaEl, { big: '<div class="mrow"><span><i>' + m[1] + '</i>' + m[0] + '</span><b>+</b><span><i>' + m[3] + '</i>' + m[2] + '</span><b>=</b><span><i class="q">?</i></span></div>', prompt: "Which word do they make together?", say: m[0] + ", plus " + m[2] + ", makes...", who: "narr",
+        choices: shuffle([m[4]].concat(others)), ans: m[4], small: true,
+        rightMsg: m[0] + " + " + m[2] + " = " + m[4] + "! " + m[5], rightSay: m[0] + " plus " + m[2] + " makes " + m[4] + "!",
+        onRight: function (box) { var q = box.querySelector(".mrow .q"); if (q) { q.textContent = m[5]; q.classList.remove("q"); } },
+        wrongMsg: function (c) { return "That says " + c + ". Read every part of the word. Does it have " + m[0] + " AND " + m[2] + "?"; } }, done);
+    }, function (miss) { finishStation("i_math", miss, null, 15, island); });
+  }
+  function sledChop(parent, w, done) {
+    var box = el("div", "puzzle chop"), miss = 0; parent.appendChild(box); box.dataset.ans = String(w[2].length);
+    var top = el("div", "cptop"); top.appendChild(txt("div", "pic", w[1]));
+    var sb = txt("button", "say", "🔊"); sb.type = "button"; sb.setAttribute("aria-label", "Hear the word"); sb.addEventListener("click", function () { speak(w[0], "slow"); }); top.appendChild(sb);
+    box.appendChild(top);
+    box.appendChild(txt("p", "pmsg", "Tap the spot where the big word splits into two little words!"));
+    var row = el("div", "choprow"); box.appendChild(row);
+    var msg = txt("p", "pmsg", ""); box.appendChild(msg);
+    w[0].split("").forEach(function (ch, i) {
+      if (i > 0) {
+        var g = el("button", "chopgap"); g.type = "button"; g.setAttribute("aria-label", "Split after " + w[0].slice(0, i)); if (i === w[2].length) g.dataset.ok = "1";
+        g.addEventListener("click", function () { tap(i, g); }); row.appendChild(g);
+      }
+      row.appendChild(txt("span", "chopl", ch));
+    });
+    function tap(i, g) {
+      if (box.dataset.done || g.disabled) return;
+      if (i === w[2].length) {
+        box.dataset.done = 1; g.classList.add("ok"); row.classList.add("split"); ding(); tone([1200, 600], 0.05);
+        var t = w[2] + " + " + w[3] + " = " + w[0] + "!"; msg.textContent = t; speak(w[2] + "... " + w[3] + ". " + w[0] + "!", "narr");
+        setTimeout(function () { box.remove(); done(miss); }, 1600);
+      } else {
+        miss++; buzz(); g.classList.add("no"); g.disabled = true;
+        var t2 = "\"" + w[0].slice(0, i) + "\" and \"" + w[0].slice(i) + "\"? Those aren't both real words. Say it slowly: " + w[0] + ".";
+        msg.textContent = t2; speak(t2, "narr");
+      }
+    }
+    setTimeout(function () { speak(w[0], "slow"); }, 250);
+  }
+  function frostSled() {
+    var words = cwPick(CW_CHOP, 5);
+    roundsScreen("Sled Chop", words.length, function (head) {
+      var t = "Long words are stuck on the sled track! Every big word is made of two little words. Tap the spot between them to chop it and clear the track.";
+      head.appendChild(storyBox(t, "narr")); speak(t, "narr");
+    }, function (k, areaEl, done) { sledChop(areaEl, words[k], done); },
+    function (miss) { finishStation("i_sled", miss, null, 15, island); });
+  }
+  function frostCave() {
+    var words = cwPick(CW_PIC.filter(function (w) { return w[0].length <= 9; }), 4), ice;
+    roundsScreen("Frozen Friend", words.length, function (head) {
+      var wrap = el("div", "iceblock"); wrap.innerHTML = '<img src="' + IMG.pebblet_ice + '" alt="Someone frozen in a block of ice"><svg viewBox="0 0 100 120" class="icecr"><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round">' +
+        '<path class="c1" d="M50 20 L44 38 L52 50 L46 66"/><path class="c2" d="M30 60 L42 66 L38 80 L48 92"/><path class="c3" d="M72 48 L62 60 L70 74 L60 88"/><path class="c4" d="M20 92 L36 98 L50 110 L66 100 L82 104"/></g></svg>';
+      head.appendChild(wrap); ice = wrap;
+      var t = "Someone is frozen inside the ice! Build a big word from two little words. Every word you build cracks the ice!";
+      head.appendChild(storyBox(t, "narr")); speak(t, "narr");
+    }, function (k, areaEl, done) {
+      var w = words[k]; if (ice) ice.className = "iceblock k" + k;
+      if (k > 0) tone([1500, 400], 0.05);
+      chunkWord(areaEl, [w[2], w[3]], cwBad(w[2], 1, [w[3]]), { pic: w[1], prompt: "Build the word! (" + (k + 1) + " of " + words.length + ")",
+        hint: function (c, need, n) { return n === 0 ? "Say it slowly: " + w[0] + ". Which little word comes first?" : "\"" + w[2] + c + "\" isn't a real word. Look at the picture: " + w[0] + "!"; } }, done);
+    }, function (miss) {
+      if (ice) ice.className = "iceblock k4";
+      tone([1800, 900, 300], 0.06);
+      finishStation("i_cave", miss, null, 20, function () {
+        if (S.cards.pebblet) return island();
+        var ov = overlay(); ov.box.appendChild(txt("h2", "", "CRACK! The ice breaks open!"));
+        var im = el("img", "bob"); im.src = IMG.pebblet; im.alt = "Pebblet"; im.style.cssText = "height:160px;display:block;margin:0 auto"; ov.box.appendChild(im);
+        var tx = "A little round rock blinks and shakes off the snow. It's Pebblet, your friend from your very first adventure! Pebblet gives you a big rocky hug. \"Elex! I knew you would come!\"";
+        ov.box.appendChild(txt("p", "", tx)); speak("It's Pebblet, your friend from your very first adventure! Pebblet remembers you!", "narr"); tada();
+        var r = el("div", "row"); r.appendChild(btn("🪨 Welcome back, Pebblet!", "", function () { ov.close(); giveCards([{ id: "pebblet", shiny: miss === 0 }], function () { area("i_cave"); }); })); ov.box.appendChild(r);
+      });
+    });
+  }
+  function frostBoss() {
+    var glue = cwPick(CW_PIC, 3), seq = [], pairs = [];
+    var pool = shuffle(CW_PIC.filter(function (w) { return glue.indexOf(w) < 0; }));
+    for (var i = 0; i < pool.length && pairs.length < 3; i++) for (var j = i + 1; j < pool.length && pairs.length < 3; j++) {
+      var a = pool[i], b = pool[j];
+      if (a.used || b.used || a[2] === b[2] || a[3] === b[3] || isCW(a[2] + b[3]) || isCW(b[2] + a[3])) continue;
+      a.used = b.used = true; pairs.push([a, b]);
+    }
+    pool.forEach(function (w) { delete w.used; });
+    for (var k = 0; k < 3; k++) { seq.push(["g", glue[k]]); if (pairs[k]) seq.push(["s", pairs[k]]); }
+    var lines = ["Lucky guess! Try THIS one!", "Grr! My ice axe is getting tired!", "You can't fix my BEST mix-up!", "Stop gluing my words back together!", "Okay, okay. This is my LAST one!"];
+    roundsScreen("Mix-Up Showdown", seq.length, function (head) {
+      jumbleSays(head, "w_cheer", "Brrr-HA HA! I chopped your words in half and glued them back WRONG! Snowfish! Starman! Fix them if you can!", null);
+    }, function (k, areaEl, done, head) {
+      if (k > 0) { head.innerHTML = ""; jumbleSays(head, "w_cheer", lines[(k - 1) % lines.length], null); var u = head.querySelector(".unj"); if (u) u.click(); }
+      var R0 = seq[k];
+      if (R0[0] === "g") {
+        var w = R0[1], wrong = cwBad(w[2], 1, [w[3]])[0], other = cwBad(w[2], 1, [w[3], wrong])[0];
+        choicePuzzle(areaEl, { pic: w[1], big: w[2] + '<span class="glued">' + wrong + '</span>', prompt: "Jumble glued on the wrong half! Which half makes the picture word?", say: w[0], choices: shuffle([w[3], wrong, other]), ans: w[3], small: true,
+          rightMsg: "Fixed! " + w[2] + " + " + w[3] + " = " + w[0] + "!", rightSay: w[0] + "!",
+          onRight: function (box) { var g = box.querySelector(".glued"); if (g) { g.textContent = w[3]; g.className = "gap fill"; } },
+          wrongMsg: function (c) { return c === wrong ? "That's Jumble's silly half! \"" + w[2] + wrong + "\" isn't a real word." : "\"" + w[2] + c + "\" isn't a real word either. Look at the picture!"; } }, done);
+      } else {
+        var A = R0[1][0], B = R0[1][1], s1 = A[2] + B[3], s2 = B[2] + A[3];
+        choicePuzzle(areaEl, { pic: A[1], big: '<span class="glued">' + s1 + '</span> <span class="glued">' + s2 + '</span>', prompt: "Jumble swapped the ends of two words! Which real word is the picture?", say: "Which word is the picture?", who: "narr", choices: shuffle([A[0], s1, s2]), ans: A[0], small: true,
+          rightMsg: "Yes! " + A[0] + "! (And the other one is " + B[0] + ".)", rightSay: A[0] + "! And the other one is " + B[0] + "!",
+          wrongMsg: function () { return "That's one of Jumble's silly words! Find the word that matches the picture."; } }, done);
+      }
+    }, function (miss, head, areaEl) {
+      head.innerHTML = ""; jumbleSays(head, "w_beaten", "Brrr! You fixed every word! My nose is cold and my palace is melting. I'm going home to my tower!", null);
+      var u = head.querySelector(".unj"); if (u) u.click(); fallLetters(head.querySelector("img"));
+      setTimeout(function () {
+        F().i_boss = { done: true, perfect: miss === 0 }; S.frostDone = true; addShells(40 + (miss === 0 ? 10 : 0)); save();
+        var r = el("div", "row"); r.appendChild(btn("Yay!", "", function () {
+          giveCards([{ id: "wjumble", shiny: miss === 0 }], function () {
+            var then = function () { bigOverlay("Frostcap Isle is fixed!", "puffles", "Jumble slides away on his ice axe. Every word is fixed and the sun comes out over Frostcap! Auntie Puffles says the northern lights will be extra bright tonight. Have you looked closely at the watchtower on Sled Hill?", "Hooray!", function () { area("i_palace"); }, ""); };
+            if (S.cards.pebblet && !S.cards.craggle) evolveTo("pebblet", "craggle", "Pebblet is SO proud of you, its little stones start to glow orange!", then); else then();
+          });
+        })); areaEl.appendChild(r);
+      }, 400);
+    });
+  }
+  var LIGHT_SENTS = [["The snowman has a red scarf.", "⛄"], ["I see a rainbow after the rain.", "🌈"], ["A butterfly sat on a sunflower.", "🦋"], ["We ate popcorn and cupcakes.", "🍿"], ["Put your raincoat in your backpack.", "🎒"], ["The goldfish swims in a big bowl.", "🐠"]];
+  function auroraLights(say) {
+    if (S.cards.terraquake) { tone([700, 1000, 1400], 0.1); return say("The northern lights swirl green and purple. Terraquake hums a happy, rumbly song."); }
+    if (!S.cards.craggle) { tone([400, 300], 0.1); return say(S.cards.pebblet ? "The lights shimmer... but nothing happens. Come back after you beat Jumble!" : "The lights shimmer... Is someone frozen in the Ice Cave? Come back with a rock friend!"); }
+    sentenceRounds("Northern Lights", island, { text: "Craggle's crystals glow in the northern lights! Each light holds a mixed-up sentence. Fix them to make the sky dance." },
+      freshSent(LIGHT_SENTS, 3), { prompt: function (k) { return "Light " + (k + 1) + " of 3"; } }, function (miss) {
+        addShells(25); save();
+        evolveTo("craggle", "terraquake", "The northern lights swirl around Craggle... green, purple, gold... and a little mountain grows on its back!", function () { area("i_aurora"); });
+      });
+  }
+
   // =================== parent test tools ===================
   function finEmber() { S.intro = true; ["emberpup", "flarefox", "sizzlet", "lavaback", "eruptor", "grabbager", "jumble"].forEach(function (k) { S.cards[k] = S.cards[k] || { shiny: false }; }); S.ember = { sign: { done: true }, crates: { done: true }, stones: { done: true }, boss: { done: true } }; S.emberDone = true; }
   function finFern() { finEmber(); S.fern = Object.assign(S.fern || {}, { f_sign: { done: true }, f_mail: { done: true }, f_shrooms: { done: true }, f_bun: { done: true }, f_climb: { done: true }, f_boss: { done: true }, tree: true }); S.fernDone = true; ["mossbun", "fernhorn", "nutmeg"].forEach(function (k) { S.cards[k] = S.cards[k] || {}; }); }
   function finMisty() { finFern(); S.map = true; S.bros = true; var m = M(); m.met = true; m.bp = { e: true, f: true, m1: true, m2: true }; m.dome = m.prop = m.stolen = m.chase = m.beaten = m.built = true; S.subDone = true; S.cards.barnaby = S.cards.barnaby || {}; }
+  function finThunder() { finMisty(); S.thunder = { cave: true }; THUNDER_FIVE.concat(["t_boss"]).forEach(function (k) { S.thunder[k] = { done: true }; }); S.thunderDone = true; ["zappip", "voltwing", "rumble"].forEach(function (c) { S.cards[c] = S.cards[c] || {}; }); }
   function TEST_TOOLS(p, ov) {
     function done() { save(); ov.close(); title(); }
+    p.appendChild(btn("Frostcap: ice wall + Nutmeg's story", "quiet small", function () { finThunder(); var f = F(); f.wall = true; f.story = true; f.lure = true; done(); }));
+    p.appendChild(btn("Frostcap: Krakatoot beaten (icebreaker)", "quiet small", function () { finThunder(); var f = F(); f.wall = f.story = f.lure = f.kbeat = f.breaker = f.arrived = true; ["krakatoot", "krakit"].forEach(function (c) { S.cards[c] = S.cards[c] || {}; }); done(); }));
+    p.appendChild(btn("Finish Frostcap Isle", "quiet small", function () { finThunder(); var f = F(); f.wall = f.story = f.lure = f.kbeat = f.breaker = f.arrived = f.aurora = true; FROST_FIVE.concat(["i_boss"]).forEach(function (k) { f[k] = { done: true }; }); S.frostDone = true; ["krakatoot", "krakit", "pebblet", "craggle", "wjumble", "puffles"].forEach(function (c) { S.cards[c] = S.cards[c] || {}; }); done(); }));
     p.appendChild(btn("Misty: buy the map + meet Barnaby", "quiet small", function () { finFern(); S.map = true; S.bros = true; M().met = true; done(); }));
     p.appendChild(btn("Misty: all sub parts", "quiet small", function () { finFern(); S.bros = true; var m = M(); S.map = true; m.met = true; m.bp = { e: true, f: true, m1: true, m2: true }; m.dome = true; m.prop = true; done(); }));
     p.appendChild(btn("Finish Misty Isle (submarine built)", "quiet small", function () { finMisty(); var m = M(); S.map = true; m.met = true; m.bp = { e: true, f: true, m1: true, m2: true }; m.dome = m.prop = m.stolen = m.chase = m.beaten = m.built = true; S.subDone = true; S.cards.barnaby = S.cards.barnaby || {}; done(); }));
@@ -3628,7 +4238,7 @@ svg { display: block; }
   title();
 })();
 </script>
-<script>window.KEEPER = { app: 'scattered-card-book', version: '1.0.0', welcome: 'Elex, your cards were waiting for you! Tidelance, Bloomwing and all your Elamons are back in your Card Book. Here are 100 bonus seashells!', prefixes: ['scattered-card-book-v1'], seed: {"scattered-card-book-v1-players": "[{\"id\": \"elex\", \"name\": \"Elex\"}]", "scattered-card-book-v1-current": "\"elex\"", "scattered-card-book-v1-p-elex": "{\"intro\": true, \"shells\": 607, \"cards\": {\"emberpup\": {\"shiny\": false}, \"flarefox\": {\"shiny\": false}, \"sizzlet\": {\"shiny\": false}, \"lavaback\": {\"shiny\": false}, \"eruptor\": {\"shiny\": false}, \"grabbager\": {\"shiny\": false}, \"jumble\": {\"shiny\": false}, \"mossbun\": {}, \"fernhorn\": {}, \"nutmeg\": {}, \"narwee\": {\"shiny\": false}, \"runner\": {\"shiny\": false}, \"ramsey\": {\"shiny\": false}, \"raincoat\": {\"shiny\": false}, \"sporelet\": {\"shiny\": false}, \"zappip\": {\"shiny\": true}, \"rumble\": {\"shiny\": false}, \"voltwing\": {\"shiny\": false}, \"scout\": {\"shiny\": false}, \"glintusk\": {\"shiny\": false}, \"tidelance\": {\"shiny\": false}, \"bloomwing\": {\"shiny\": false}}, \"unlocked\": {}, \"ember\": {\"sign\": {\"done\": true}, \"crates\": {\"done\": true}, \"stones\": {\"done\": true}, \"boss\": {\"done\": true}}, \"emberDone\": true, \"fern\": {\"f_sign\": {\"done\": true}, \"f_mail\": {\"done\": true}, \"f_shrooms\": {\"done\": true}, \"f_bun\": {\"done\": true}, \"f_climb\": {\"done\": true}, \"f_boss\": {\"done\": true}, \"tree\": true, \"moon\": true}, \"fernDone\": true, \"misty\": {\"bp\": {\"m1\": true, \"e\": true, \"f\": true}, \"hinted\": {\"e\": true, \"f\": true}, \"met\": true, \"hints\": 2}, \"reef\": {}, \"reefDone\": false, \"thunder\": {\"t_sign\": {\"done\": true, \"perfect\": false}, \"t_drums\": {\"done\": true, \"perfect\": false}, \"t_echo\": {\"done\": true, \"perfect\": true}, \"t_bridge\": {\"done\": true, \"perfect\": false}, \"t_sort\": {\"done\": true, \"perfect\": true}, \"t_boss\": {\"done\": true, \"perfect\": false}}, \"thunderDone\": true, \"coveOpen\": true, \"tunnelLit\": true, \"deck\": \"shroom\", \"bros\": true, \"anchored\": false, \"areaSeen\": {\"beach\": true, \"jungle\": true, \"cove\": true, \"tunnel\": true, \"t_landing\": true, \"t_village\": true, \"t_drums\": true, \"t_echo\": true, \"t_bridge\": true, \"f_landing\": true, \"f_village\": true, \"f_pond\": true, \"f_glade\": true, \"m_beach\": true, \"m_lagoon\": true, \"m_workshop\": true, \"t_peak\": true, \"t_storm\": true}, \"recentW\": [\"wish\", \"torch\", \"thin\", \"chain\", \"shoe\", \"sun\", \"egg\", \"bat\", \"worm\", \"milk\", \"crab\", \"lion\", \"shop\", \"thumb\", \"lunch\", \"couch\", \"bush\", \"shell\", \"teeth\", \"bath\", \"cheese\", \"inch\", \"chest\", \"cherry\", \"path\", \"peach\", \"chair\", \"shark\", \"mouth\", \"dish\"], \"glassTip\": 1, \"recentV\": [\"cliff\", \"gust\", \"valley\", \"boulder\", \"crackle\", \"echo\", \"flash\", \"breeze\", \"shelter\"], \"vstars\": 2, \"vocabCliff\": true, \"acc\": {}, \"bag\": {\"hearty\": false}, \"map\": true, \"fishTip\": 1, \"fish\": {\"stripey\": 1, \"minty\": 1, \"puff\": 1}, \"welcomeBack\": true}"},
+<script>window.KEEPER = { app: 'scattered-card-book', version: '1.1.0', welcome: 'Elex, your cards were waiting for you! Tidelance, Bloomwing and all your Elamons are back in your Card Book. Here are 100 bonus seashells!', prefixes: ['scattered-card-book-v1'], seed: {"scattered-card-book-v1-players": "[{\"id\": \"elex\", \"name\": \"Elex\"}]", "scattered-card-book-v1-current": "\"elex\"", "scattered-card-book-v1-p-elex": "{\"intro\": true, \"shells\": 607, \"cards\": {\"emberpup\": {\"shiny\": false}, \"flarefox\": {\"shiny\": false}, \"sizzlet\": {\"shiny\": false}, \"lavaback\": {\"shiny\": false}, \"eruptor\": {\"shiny\": false}, \"grabbager\": {\"shiny\": false}, \"jumble\": {\"shiny\": false}, \"mossbun\": {}, \"fernhorn\": {}, \"nutmeg\": {}, \"narwee\": {\"shiny\": false}, \"runner\": {\"shiny\": false}, \"ramsey\": {\"shiny\": false}, \"raincoat\": {\"shiny\": false}, \"sporelet\": {\"shiny\": false}, \"zappip\": {\"shiny\": true}, \"rumble\": {\"shiny\": false}, \"voltwing\": {\"shiny\": false}, \"scout\": {\"shiny\": false}, \"glintusk\": {\"shiny\": false}, \"tidelance\": {\"shiny\": false}, \"bloomwing\": {\"shiny\": false}}, \"unlocked\": {}, \"ember\": {\"sign\": {\"done\": true}, \"crates\": {\"done\": true}, \"stones\": {\"done\": true}, \"boss\": {\"done\": true}}, \"emberDone\": true, \"fern\": {\"f_sign\": {\"done\": true}, \"f_mail\": {\"done\": true}, \"f_shrooms\": {\"done\": true}, \"f_bun\": {\"done\": true}, \"f_climb\": {\"done\": true}, \"f_boss\": {\"done\": true}, \"tree\": true, \"moon\": true}, \"fernDone\": true, \"misty\": {\"bp\": {\"m1\": true, \"e\": true, \"f\": true}, \"hinted\": {\"e\": true, \"f\": true}, \"met\": true, \"hints\": 2}, \"reef\": {}, \"reefDone\": false, \"thunder\": {\"t_sign\": {\"done\": true, \"perfect\": false}, \"t_drums\": {\"done\": true, \"perfect\": false}, \"t_echo\": {\"done\": true, \"perfect\": true}, \"t_bridge\": {\"done\": true, \"perfect\": false}, \"t_sort\": {\"done\": true, \"perfect\": true}, \"t_boss\": {\"done\": true, \"perfect\": false}}, \"thunderDone\": true, \"coveOpen\": true, \"tunnelLit\": true, \"deck\": \"shroom\", \"bros\": true, \"anchored\": false, \"areaSeen\": {\"beach\": true, \"jungle\": true, \"cove\": true, \"tunnel\": true, \"t_landing\": true, \"t_village\": true, \"t_drums\": true, \"t_echo\": true, \"t_bridge\": true, \"f_landing\": true, \"f_village\": true, \"f_pond\": true, \"f_glade\": true, \"m_beach\": true, \"m_lagoon\": true, \"m_workshop\": true, \"t_peak\": true, \"t_storm\": true}, \"recentW\": [\"wish\", \"torch\", \"thin\", \"chain\", \"shoe\", \"sun\", \"egg\", \"bat\", \"worm\", \"milk\", \"crab\", \"lion\", \"shop\", \"thumb\", \"lunch\", \"couch\", \"bush\", \"shell\", \"teeth\", \"bath\", \"cheese\", \"inch\", \"chest\", \"cherry\", \"path\", \"peach\", \"chair\", \"shark\", \"mouth\", \"dish\"], \"glassTip\": 1, \"recentV\": [\"cliff\", \"gust\", \"valley\", \"boulder\", \"crackle\", \"echo\", \"flash\", \"breeze\", \"shelter\"], \"vstars\": 2, \"vocabCliff\": true, \"acc\": {}, \"bag\": {\"hearty\": false}, \"map\": true, \"fishTip\": 1, \"fish\": {\"stripey\": 1, \"minty\": 1, \"puff\": 1}, \"welcomeBack\": true}"},
  score: function (o) { var n = 0; Object.keys(o).forEach(function (k) { if (k.indexOf('-p-') < 0) return; try { var s = JSON.parse(o[k]); n += Object.keys(s.cards || {}).length * 10 + (s.intro ? 1 : 0) + Math.floor((s.shells || 0) / 50); } catch (e) {} }); return n; } };
 /* Keeper: keeps Elex's saves safe on the iPad.
    - mirrors the game's localStorage saves into IndexedDB (a second copy)
